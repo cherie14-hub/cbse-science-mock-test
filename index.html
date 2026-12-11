@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 10 Science — Chapter-Wise PYQ Mock Test Series</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+    }
+    .chem {
+      font-variant-numeric: normal;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          10
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">CBSE Class 10 Science</h1>
+          <p class="text-xs text-slate-500 truncate">Chapter-Wise PYQ Mock Test Series</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="navHomeBtn" class="hidden px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          All Chapters
+        </button>
+        <button id="resetProgressBtn" class="px-3 py-1.5 text-xs sm:text-sm font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="dashboardView" class="space-y-6">
+      <!-- Hero & Stats -->
+      <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 rounded-2xl p-5 sm:p-7 text-white shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-indigo-50">
+              CBSE Syllabus (Subject Code 086) • 13 Chapters
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+              Practice Real Board PYQs Chapter by Chapter
+            </h2>
+            <p class="text-sm text-indigo-100 leading-relaxed">
+              Test yourself with curated CBSE Previous Year Questions (2019–2025 &amp; SQP) across Physics, Chemistry, and Biology. Track your accuracy, review NCERT solutions, or take a full-syllabus 20-question Section-A mock.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button id="startFullMockBtn" class="w-full sm:w-auto px-5 py-3 bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <span>⚡ Full Syllabus PYQ Mock (20 Qs)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-white/15">
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-xs text-indigo-100">Total Chapters</div>
+            <div class="text-xl font-bold mt-0.5" id="statTotalChapters">13</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-xs text-indigo-100">Curated PYQs</div>
+            <div class="text-xl font-bold mt-0.5" id="statTotalQuestions">65</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-xs text-indigo-100">Chapters Attempted</div>
+            <div class="text-xl font-bold mt-0.5" id="statAttempted">0 / 13</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-xs text-indigo-100">Average Score</div>
+            <div class="text-xl font-bold mt-0.5" id="statAvgScore">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="unitFilters" class="flex flex-wrap gap-2">
+          <button data-unit="all" class="unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition">All Units</button>
+          <button data-unit="I" class="unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Unit I: Chemistry (25M)</button>
+          <button data-unit="II" class="unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Unit II: Biology (25M)</button>
+          <button data-unit="III" class="unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Unit III: Optics (12M)</button>
+          <button data-unit="IV" class="unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Unit IV: Current (13M)</button>
+          <button data-unit="V" class="unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Unit V: Environment (5M)</button>
+        </div>
+
+        <div class="relative w-full md:w-64 shrink-0">
+          <input id="chapterSearchInput" type="text" placeholder="Search chapter name or no..." class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Chapter Cards Grid -->
+      <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="noChaptersMsg" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">
+        No chapters match your search or unit filter.
+      </div>
+    </section>
+
+    <!-- VIEW 2: MOCK TEST INTERFACE -->
+    <section id="quizView" class="hidden space-y-5">
+      <!-- Quiz Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="quizUnitBadge" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700">Unit I</span>
+            <span id="quizModeBadge" class="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600">Chapter Mock</span>
+          </div>
+          <h2 id="quizTitle" class="text-base sm:text-lg font-bold text-slate-900 mt-1 truncate">Chapter Title</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Practice Mode Toggle -->
+          <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700">
+            <input id="instantModeToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Instant Answer Mode</span>
+          </label>
+
+          <!-- Timer -->
+          <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold tabular-nums">
+            <span>⏱</span>
+            <span id="timerDisplay">10:00</span>
+            <button id="pauseTimerBtn" class="ml-1 text-amber-700 hover:text-amber-900 underline text-xs font-semibold">Pause</button>
+          </div>
+
+          <button id="submitQuizBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl transition shadow-sm">
+            Submit Test
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Body: Question + Palette -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="questionCounter" class="text-sm font-bold text-slate-900">Question 1 of 5</span>
+              <span id="questionChapterTag" class="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-medium">Ch 1</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pyqYearBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">CBSE 2024</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">1 Mark</span>
+            </div>
+          </div>
+
+          <div id="questionText" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed"></div>
+
+          <!-- Options -->
+          <div id="optionsContainer" class="space-y-3"></div>
+
+          <!-- Instant Explanation Box (only in Instant Answer Mode) -->
+          <div id="instantExplanationBox" class="hidden rounded-xl p-4 border text-sm space-y-1.5"></div>
+
+          <!-- Action Bar -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="prevQuestionBtn" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition disabled:opacity-40">
+                ← Previous
+              </button>
+              <button id="clearResponseBtn" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">
+                Clear
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="markReviewBtn" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition">
+                Mark for Review
+              </button>
+              <button id="nextQuestionBtn" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
+                Save &amp; Next →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Question Palette</h3>
+            <span id="paletteAnsweredCount" class="text-xs font-semibold text-slate-500">0 / 5 Answered</span>
+          </div>
+
+          <div id="questionPalette" class="grid grid-cols-5 gap-2"></div>
+
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Marked
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Current
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Not Visited
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & SOLUTIONS -->
+    <section id="resultsView" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Mock Test Result</span>
+            <h2 id="resultTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Chapter Result</h2>
+            <p id="resultSubtitle" class="text-sm text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="retakeQuizBtn" class="px-4 py-2 text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition">
+              ↻ Retake Test
+            </button>
+            <button id="backToDashboardBtn" class="px-4 py-2 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
+              All Chapters
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-xs font-medium text-indigo-700">Score</div>
+            <div id="resScore" class="text-2xl font-extrabold text-indigo-900 mt-1">0 / 5</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="text-xs font-medium text-emerald-700">Accuracy</div>
+            <div id="resAccuracy" class="text-2xl font-extrabold text-emerald-900 mt-1">0%</div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-100">
+            <div class="text-xs font-medium text-rose-700">Incorrect</div>
+            <div id="resIncorrect" class="text-2xl font-extrabold text-rose-900 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-medium text-slate-600">Time Taken</div>
+            <div id="resTime" class="text-2xl font-extrabold text-slate-900 mt-1">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">Detailed PYQ Answer Key &amp; NCERT Explanations</h3>
+        <div id="reviewFilterTabs" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="rev-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">All</button>
+          <button data-filter="incorrect" class="rev-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200">Incorrect</button>
+          <button data-filter="correct" class="rev-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200">Correct</button>
+          <button data-filter="unattempted" class="rev-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200">Unattempted</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="modalCancelBtn" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" class="px-4 py-2 text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CBSE CLASS 10 SCIENCE SYLLABUS & CURATED PYQ BANK (13 Chapters, 65 PYQs)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        unit: "I",
+        unitName: "Chemical Substances",
+        unitMarks: 25,
+        title: "Chemical Reactions and Equations",
+        topics: "Balancing, Types of Reactions, Redox, Rancidity",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "The values of a, b, c and d in the following balanced chemical equation are respectively:\na Pb(NO₃)₂(s) —(Heat)→ b PbO(s) + c NO₂(g) + d O₂(g)",
+            options: ["1, 1, 2, 1", "1, 1, 1, 2", "2, 2, 1, 4", "2, 2, 4, 1"],
+            ans: 3,
+            exp: "Thermal decomposition of lead nitrate gives: 2Pb(NO₃)₂(s) → 2PbO(s) + 4NO₂(g) + O₂(g). Hence a = 2, b = 2, c = 4, d = 1."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Select the appropriate state symbols of the products X and Y in the following chemical equation:\nZn(s) + H₂SO₄(aq) → ZnSO₄(X) + H₂(Y)",
+            options: ["X = (s), Y = (l)", "X = (aq), Y = (g)", "X = (aq), Y = (s)", "X = (g), Y = (aq)"],
+            ans: 1,
+            exp: "Zinc reacts with dilute sulphuric acid to form aqueous zinc sulphate solution (aq) and hydrogen gas (g)."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "Sodium reacts with water to form sodium hydroxide and hydrogen gas. Which balanced equation represents this reaction?",
+            options: [
+              "Na(s) + 2H₂O(l) → 2NaOH(aq) + 2H₂(g)",
+              "2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)",
+              "2Na(s) + 2H₂O(l) → NaOH(aq) + 2H₂(g)",
+              "2Na(s) + H₂O(l) → 2NaOH(aq) + 2H₂(g)"
+            ],
+            ans: 1,
+            exp: "Balancing Na, H, and O atoms gives 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)."
+          },
+          {
+            year: "CBSE 2020",
+            q: "In which of the following processes does the chemical identity of the initial substance remain unchanged?",
+            options: [
+              "Curdling of milk",
+              "Formation of crystals by process of crystallisation",
+              "Fermentation of grapes",
+              "Digestion of food"
+            ],
+            ans: 1,
+            exp: "Crystallisation is a physical change where no new chemical substance is formed; the other three are chemical changes."
+          },
+          {
+            year: "CBSE 2023",
+            q: "When aqueous solutions of sodium sulphate and barium chloride are mixed together, an insoluble white precipitate is formed. This reaction is an example of:",
+            options: [
+              "Combination and redox reaction",
+              "Thermal decomposition reaction",
+              "Double displacement and precipitation reaction",
+              "Endothermic displacement reaction"
+            ],
+            ans: 2,
+            exp: "Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s)↓ + 2NaCl(aq). Ions are exchanged to form white BaSO₄ precipitate, so it is a double displacement (precipitation) reaction."
+          }
+        ]
+      },
+      {
+        id: 2,
+        unit: "I",
+        unitName: "Chemical Substances",
+        unitMarks: 25,
+        title: "Acids, Bases and Salts",
+        topics: "pH Scale, Indicators, Chlor-Alkali, Baking & Washing Soda, POP",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "The chlorine gas produced during the electrolysis of brine solution (chlor-alkali process) is used in the manufacture of:",
+            options: ["Ammonia", "Disinfectants (Bleaching powder)", "Plaster of Paris", "Baking soda"],
+            ans: 1,
+            exp: "Chlorine gas reacts with dry slaked lime Ca(OH)₂ to produce bleaching powder (CaOCl₂), widely used as a disinfectant."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Two salts 'X' and 'Y' are dissolved in water separately. When phenolphthalein is added, solution 'X' turns pink while solution 'Y' shows no colour change. Therefore 'X' and 'Y' are:",
+            options: [
+              "X = Na₂CO₃, Y = NH₄Cl",
+              "X = Na₂SO₄, Y = NaHCO₃",
+              "X = NH₄Cl, Y = Na₂SO₄",
+              "X = NaNO₃, Y = Na₂SO₄"
+            ],
+            ans: 0,
+            exp: "Phenolphthalein turns pink in basic solutions. Na₂CO₃ is a basic salt (strong base NaOH + weak acid H₂CO₃), whereas NH₄Cl is an acidic salt."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Few drops of aqueous solution of ammonium chloride (NH₄Cl) are put on a universal indicator paper and it turns pink. NH₄Cl is an:",
+            options: [
+              "Acidic salt of weak acid and strong base (pH < 7)",
+              "Basic salt of weak acid and strong base (pH > 7)",
+              "Acidic salt of strong acid and weak base (pH < 7)",
+              "Neutral salt of strong acid and strong base (pH = 7)"
+            ],
+            ans: 2,
+            exp: "NH₄Cl is formed from HCl (strong acid) and NH₄OH (weak base), making its aqueous solution acidic with pH < 7."
+          },
+          {
+            year: "CBSE 2020",
+            q: "Baking powder is a mixture of:",
+            options: [
+              "Sodium carbonate and acetic acid",
+              "Sodium carbonate and tartaric acid",
+              "Sodium hydrogencarbonate and tartaric acid",
+              "Sodium hydrogencarbonate and hydrochloric acid"
+            ],
+            ans: 2,
+            exp: "Baking powder consists of baking soda (NaHCO₃) and a mild edible acid such as tartaric acid, which neutralizes bitter Na₂CO₃ formed on heating."
+          },
+          {
+            year: "CBSE 2019",
+            q: "Which of the following is the correct chemical formula for Plaster of Paris?",
+            options: ["CaSO₄ · 2H₂O", "CaSO₄ · ½H₂O", "CaSO₄ · H₂O", "2CaSO₄ · 3H₂O"],
+            ans: 1,
+            exp: "Plaster of Paris is calcium sulphate hemihydrate (CaSO₄ · ½H₂O), obtained by heating gypsum (CaSO₄ · 2H₂O) at 373 K."
+          }
+        ]
+      },
+      {
+        id: 3,
+        unit: "I",
+        unitName: "Chemical Substances",
+        unitMarks: 25,
+        title: "Metals and Non-metals",
+        topics: "Reactivity Series, Amphoteric Oxides, Ionic Bonds, Refining",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "During electrolytic refining of copper, the anode, the cathode, and the electrolyte used respectively are:",
+            options: [
+              "Impure copper, pure copper, acidified copper sulphate solution",
+              "Pure copper, impure copper, sulphuric acid",
+              "Pure copper, impure copper, acidified copper sulphate solution",
+              "Impure copper, pure copper, distilled water"
+            ],
+            ans: 0,
+            exp: "In electrolytic refining of copper, the thick block of impure copper acts as anode, a thin strip of pure copper is cathode, and acidified CuSO₄ solution is the electrolyte."
+          },
+          {
+            year: "CBSE 2023",
+            q: "A metal 'X' is used in the thermite process. When 'X' is burnt in air it gives an amphoteric oxide 'Y'. 'X' and 'Y' are respectively:",
+            options: ["Fe and Fe₂O₃", "Al and Al₂O₃", "Fe and Fe₃O₄", "Al and Al₃O₄"],
+            ans: 1,
+            exp: "Aluminium (Al) reduces Fe₂O₃ in the thermite reaction (Fe₂O₃ + 2Al → 2Fe + Al₂O₃ + heat). Al₂O₃ is an amphoteric oxide that reacts with both acids and bases."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Metal oxides generally react with acids, but a few metal oxides also react with bases. Identify the amphoteric oxides from: (I) MgO, (II) ZnO, (III) Al₂O₃, (IV) CaO.",
+            options: ["I and II", "II and III", "III and IV", "I and IV"],
+            ans: 1,
+            exp: "Zinc oxide (ZnO) and aluminium oxide (Al₂O₃) are amphoteric oxides; MgO and CaO are basic oxides."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "Which of the following metals does NOT react with cold water as well as hot water, but reacts with steam?",
+            options: ["Sodium", "Calcium", "Magnesium", "Iron"],
+            ans: 3,
+            exp: "Metals like aluminium, iron, and zinc do not react with cold or hot water; they react with steam to form metal oxide and hydrogen gas."
+          },
+          {
+            year: "CBSE 2020",
+            q: "Which of the following alloys contains mercury as one of its constituents?",
+            options: ["Stainless steel", "Solder", "Zinc amalgam", "Brass"],
+            ans: 2,
+            exp: "An alloy in which one of the metals is mercury is called an amalgam (e.g., zinc amalgam or sodium amalgam)."
+          }
+        ]
+      },
+      {
+        id: 4,
+        unit: "I",
+        unitName: "Chemical Substances",
+        unitMarks: 25,
+        title: "Carbon and its Compounds",
+        topics: "Covalent Bonding, Isomers, Functional Groups, Ethanol & Ethanoic Acid",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "If we make a carbon skeleton with four carbon atoms (C₄), the two different possible structural skeletons are:",
+            options: [
+              "3-carbon chain and 4-carbon chain",
+              "Straight 4-carbon chain (n-butane) and branched 3-carbon chain with 1 methyl branch (isobutane)",
+              "Only one straight 4-carbon chain",
+              "Two 2-carbon chains"
+            ],
+            ans: 1,
+            exp: "Four carbon atoms can be arranged either in a straight chain (butane) or as a branched chain (2-methylpropane / isobutane) — structural isomers."
+          },
+          {
+            year: "CBSE 2023",
+            q: "The functional group present in propanal and propanone respectively are:",
+            options: [
+              "Alcohol and Aldehyde",
+              "Aldehyde and Ketone",
+              "Ketone and Carboxylic acid",
+              "Carboxylic acid and Aldehyde"
+            ],
+            ans: 1,
+            exp: "Suffix '-al' denotes an aldehyde group (–CHO, propanal) and '-one' denotes a ketone group (>C=O, propanone)."
+          },
+          {
+            year: "CBSE 2020",
+            q: "How many covalent bonds are present in a molecule of ethane (C₂H₆)?",
+            options: ["6 covalent bonds", "7 covalent bonds", "8 covalent bonds", "9 covalent bonds"],
+            ans: 1,
+            exp: "Ethane (H₃C–CH₃) has 1 C–C single covalent bond and 6 C–H single covalent bonds, making 7 covalent bonds in total."
+          },
+          {
+            year: "CBSE 2023",
+            q: "When ethanol is heated with alkaline potassium permanganate (KMnO₄) solution, it gets converted into:",
+            options: ["Ethene", "Ethanoic acid", "Methanoic acid", "Ethanal only"],
+            ans: 1,
+            exp: "Alkaline KMnO₄ acts as a strong oxidising agent and oxidises ethanol (CH₃CH₂OH) to ethanoic acid (CH₃COOH)."
+          },
+          {
+            year: "CBSE 2019",
+            q: "A 5%–8% aqueous solution of ethanoic acid is commonly known as:",
+            options: ["Rectified spirit", "Vinegar", "Formalin", "Glacial acetic acid"],
+            ans: 1,
+            exp: "A 5%–8% solution of acetic acid (ethanoic acid) in water is called vinegar and is widely used as a preservative in pickles."
+          }
+        ]
+      },
+      {
+        id: 5,
+        unit: "II",
+        unitName: "World of Living",
+        unitMarks: 25,
+        title: "Life Processes",
+        topics: "Nutrition, Respiration, Human Heart, Excretion, Transpiration",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "Which of the following statements are true about the human heart?\n(A) Right atrium receives oxygenated blood from lungs.\n(B) Left atrium transfers oxygenated blood to left ventricle which sends it to various parts of the body.\n(C) Right atrium receives deoxygenated blood through vena cava from upper and lower body.\n(D) Left atrium transfers oxygenated blood to aorta directly.",
+            options: ["(A) only", "(A) and (D)", "(B) and (C)", "(B) and (D)"],
+            ans: 2,
+            exp: "The right atrium receives deoxygenated blood via vena cava (C). The left atrium passes oxygenated blood to the left ventricle, which pumps it to the body via aorta (B)."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Consider the following statements about the human small intestine and select the one which is NOT correct:",
+            options: [
+              "The length of the small intestine in animals differs depending on the type of food they eat.",
+              "The small intestine is the site of complete digestion of food.",
+              "The small intestine receives secretions from the liver and pancreas.",
+              "The villi of the small intestine absorb water from unabsorbed food before it leaves via the anus."
+            ],
+            ans: 3,
+            exp: "Absorption of water from unabsorbed food takes place in the large intestine, not in the villi of the small intestine (which absorb digested nutrients)."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "The length of the small intestine in a deer is more as compared to the length of the small intestine of a tiger. The reason for this is:",
+            options: [
+              "Mode of intake of food",
+              "Type of food consumed (cellulose takes longer to digest)",
+              "Presence or absence of villi",
+              "Presence or absence of digestive enzymes"
+            ],
+            ans: 1,
+            exp: "Herbivores like deer eat grass containing cellulose, which takes longer to digest, hence they have a longer small intestine than carnivores like tigers."
+          },
+          {
+            year: "CBSE 2020",
+            q: "During vigorous exercise, cramps occur in human leg muscles due to the accumulation of:",
+            options: ["Pyruvate", "Ethanol", "Lactic acid", "Carbon dioxide"],
+            ans: 2,
+            exp: "When oxygen supply is insufficient in muscle cells, pyruvate is converted into lactic acid (3-carbon molecule), causing muscle cramps."
+          },
+          {
+            year: "CBSE 2023",
+            q: "The structural and functional filtration unit of the human kidney is:",
+            options: ["Neuron", "Nephron", "Alveolus", "Glomerulus only"],
+            ans: 1,
+            exp: "Each kidney contains millions of nephrons, which filter nitrogenous wastes (urea) from blood and form urine."
+          }
+        ]
+      },
+      {
+        id: 6,
+        unit: "II",
+        unitName: "World of Living",
+        unitMarks: 25,
+        title: "Control and Coordination",
+        topics: "Neuron, Reflex Arc, Human Brain, Plant Hormones, Endocrine Glands",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "In a neuron, the conversion of an electrical signal to a chemical signal occurs at:",
+            options: ["Cell body (cyton)", "Axon", "Dendritic end", "Axonal end (nerve ending)"],
+            ans: 3,
+            exp: "At the axonal end (synapse), the electrical impulse triggers the release of chemical neurotransmitters that cross the synaptic gap to the next neuron."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Which part of the human brain is responsible for maintaining posture and balance of the body?",
+            options: ["Cerebrum", "Cerebellum", "Medulla oblongata", "Pons"],
+            ans: 1,
+            exp: "The cerebellum (part of the hindbrain) controls precision of voluntary actions, body posture, and balance."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "Which plant hormone promotes cell division, especially in fruits and seeds where rapid cell division occurs?",
+            options: ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"],
+            ans: 2,
+            exp: "Cytokinins promote cell division (cytokinesis) and are found in high concentrations in areas of rapid cell division like fruits and seeds."
+          },
+          {
+            year: "CBSE 2020",
+            q: "Deficiency of iodine in our diet can lead to goitre because iodine is essential for the synthesis of:",
+            options: ["Insulin", "Thyroxine", "Adrenaline", "Growth hormone"],
+            ans: 1,
+            exp: "The thyroid gland requires iodine to make thyroxine hormone, which regulates carbohydrate, protein, and fat metabolism."
+          },
+          {
+            year: "CBSE 2019",
+            q: "The growth of a pollen tube towards the ovule is an example of:",
+            options: ["Phototropism", "Geotropism", "Chemotropism", "Hydrotropism"],
+            ans: 2,
+            exp: "Chemotropism is the directional growth movement of a plant part in response to a chemical stimulus."
+          }
+        ]
+      },
+      {
+        id: 7,
+        unit: "II",
+        unitName: "World of Living",
+        unitMarks: 25,
+        title: "How do Organisms Reproduce?",
+        topics: "Asexual Modes, Flower Structure, Human Reproduction, Contraception",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "In a flower, the parts that produce male and female gametes (germ cells) are respectively:",
+            options: [
+              "Stamen and anther",
+              "Filament and stigma",
+              "Anther and ovary",
+              "Stamen and style"
+            ],
+            ans: 2,
+            exp: "The anther (part of stamen) produces pollen grains containing male gametes, while the ovary (part of pistil) contains ovules with female egg cells."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Which of the following organisms reproduces by multiple fission?",
+            options: ["Amoeba", "Leishmania", "Plasmodium", "Yeast"],
+            ans: 2,
+            exp: "Plasmodium (the malarial parasite) divides into many daughter cells simultaneously by multiple fission."
+          },
+          {
+            year: "CBSE 2020",
+            q: "During sexual reproduction in flowering plants, the fertilised ovule develops into a:",
+            options: ["Fruit", "Seed", "Pollen grain", "Embryo sac"],
+            ans: 1,
+            exp: "After fertilisation, the ovule develops a tough coat and is gradually converted into a seed, while the ovary grows rapidly and ripens to form a fruit."
+          },
+          {
+            year: "CBSE 2023",
+            q: "Which of the following contraceptive methods helps prevent the transmission of Sexually Transmitted Diseases (STDs) like HIV-AIDS?",
+            options: ["Copper-T (IUCD)", "Oral contraceptive pills", "Condom (Barrier method)", "Tubectomy"],
+            ans: 2,
+            exp: "Mechanical barriers like condoms prevent direct contact of body fluids, offering protection against both pregnancy and STDs."
+          },
+          {
+            year: "CBSE 2019",
+            q: "In Bryophyllum, new plants arise from buds present on the:",
+            options: ["Stem nodes", "Root tubers", "Leaf margins (notches)", "Flower petals"],
+            ans: 2,
+            exp: "Bryophyllum reproduces vegetatively through adventitious buds produced in the notches along the leaf margin."
+          }
+        ]
+      },
+      {
+        id: 8,
+        unit: "II",
+        unitName: "World of Living",
+        unitMarks: 25,
+        title: "Heredity",
+        topics: "Mendel's Crosses, Monohybrid & Dihybrid Ratios, Sex Determination",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "If a pure tall pea plant (TT) is crossed with a pure dwarf pea plant (tt), what percentage of F₂ generation plants will be dwarf?",
+            options: ["0%", "25%", "50%", "75%"],
+            ans: 1,
+            exp: "In Mendel's monohybrid cross, F₁ is all Tt (tall). Selfing F₁ gives F₂ genotypes TT : Tt : tt = 1 : 2 : 1. Thus 1 out of 4 (25%) are dwarf (tt)."
+          },
+          {
+            year: "CBSE 2023",
+            q: "In a dihybrid cross between pea plants with round yellow seeds (RRYY) and wrinkled green seeds (rryy), the F₂ phenotypic ratio obtained by Mendel was:",
+            options: ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "9 : 7"],
+            ans: 2,
+            exp: "Mendel's Law of Independent Assortment yields a 9 : 3 : 3 : 1 phenotypic ratio in the F₂ generation of a dihybrid cross."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "The sex of a human child is determined by:",
+            options: [
+              "The chromosome inherited from the mother",
+              "The chromosome inherited from the father",
+              "Environmental temperature during pregnancy",
+              "The size of the egg cell"
+            ],
+            ans: 1,
+            exp: "All children inherit an X chromosome from their mother (XX). A child who inherits an X from the father is a girl (XX), and one who inherits a Y is a boy (XY)."
+          },
+          {
+            year: "CBSE 2020",
+            q: "Two pea plants, one with round green seeds (RRyy) and another with wrinkled yellow seeds (rrYY), produce F₁ progeny that have:",
+            options: [
+              "Round, green seeds",
+              "Wrinkled, yellow seeds",
+              "Round, yellow seeds",
+              "Wrinkled, green seeds"
+            ],
+            ans: 2,
+            exp: "Round (R) and Yellow (Y) are dominant traits, so the F₁ progeny (RrYy) will all have round, yellow seeds."
+          },
+          {
+            year: "CBSE 2019",
+            q: "How many pairs of sex chromosomes are present in a normal human somatic (body) cell?",
+            options: ["23 pairs", "22 pairs", "1 pair", "2 pairs"],
+            ans: 2,
+            exp: "Out of 23 pairs of chromosomes in humans, 22 pairs are autosomes and 1 pair (XX or XY) is the sex chromosome pair."
+          }
+        ]
+      },
+      {
+        id: 9,
+        unit: "III",
+        unitName: "Natural Phenomena",
+        unitMarks: 12,
+        title: "Light – Reflection and Refraction",
+        topics: "Spherical Mirrors, Lenses, Sign Convention, Magnification, Power",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "An object is placed at a distance of 30 cm in front of a concave mirror of focal length 15 cm. The image formed will be:",
+            options: [
+              "Real, inverted and of the same size as the object",
+              "Real, inverted and magnified",
+              "Virtual, erect and magnified",
+              "Real, inverted and diminished"
+            ],
+            ans: 0,
+            exp: "Here f = 15 cm, so centre of curvature R = 2f = 30 cm. Since the object is at C (30 cm), the image is formed at C, real, inverted, and of the same size."
+          },
+          {
+            year: "CBSE 2023",
+            q: "If the magnification produced by a spherical mirror is +3, the nature of the image and the mirror used are:",
+            options: [
+              "Real, inverted; Convex mirror",
+              "Virtual, erect; Concave mirror",
+              "Virtual, erect; Convex mirror",
+              "Real, inverted; Concave mirror"
+            ],
+            ans: 1,
+            exp: "Positive magnification (+3) indicates a virtual and erect image, and |m| > 1 (magnified) is only possible with a concave mirror (when object is between P and F)."
+          },
+          {
+            year: "CBSE 2023",
+            q: "What is the power of a convex lens of focal length 25 cm?",
+            options: ["+2.5 D", "-4.0 D", "+4.0 D", "+0.04 D"],
+            ans: 2,
+            exp: "Power P = 1 / f(in metres) = 1 / (+0.25 m) = +4.0 D. Convex lens has positive focal length and positive power."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "A ray of light travelling in air enters obliquely into water. The light ray will:",
+            options: [
+              "Bend away from the normal",
+              "Bend towards the normal",
+              "Pass straight without bending",
+              "Reflect completely back into air"
+            ],
+            ans: 1,
+            exp: "Water is optically denser than air, so light slows down and bends towards the normal."
+          },
+          {
+            year: "CBSE 2020",
+            q: "Which mirror is used by dentists to see an enlarged image of a patient's teeth?",
+            options: ["Convex mirror", "Plane mirror", "Concave mirror", "Plano-convex mirror"],
+            ans: 2,
+            exp: "A concave mirror forms a virtual, erect, and magnified image when the tooth is placed within its focal length."
+          }
+        ]
+      },
+      {
+        id: 10,
+        unit: "III",
+        unitName: "Natural Phenomena",
+        unitMarks: 12,
+        title: "The Human Eye and the Colourful World",
+        topics: "Eye Defects (Myopia, Hypermetropia), Prism Dispersion, Atmospheric Refraction",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "A person can see distant objects clearly but cannot see nearby objects distinctly. Which defect of vision is he suffering from and which lens corrects it?",
+            options: [
+              "Myopia; Concave lens",
+              "Hypermetropia; Convex lens",
+              "Presbyopia; Concave lens",
+              "Myopia; Convex lens"
+            ],
+            ans: 1,
+            exp: "Far-sightedness (hypermetropia) means distant vision is clear but near objects are blurry because the image forms behind the retina. A convex (converging) lens corrects it."
+          },
+          {
+            year: "CBSE 2023",
+            q: "When white light passes through a glass prism, the colour that bends (deviates) the least and the colour that bends the most are respectively:",
+            options: [
+              "Violet and Red",
+              "Red and Violet",
+              "Blue and Green",
+              "Yellow and Indigo"
+            ],
+            ans: 1,
+            exp: "Red light has the longest wavelength and travels fastest in glass, so it bends the least. Violet has the shortest wavelength and bends the most."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "The twinkling of stars is due to:",
+            options: [
+              "Dispersion of light by water droplets",
+              "Scattering of light by dust particles",
+              "Atmospheric refraction of starlight",
+              "Total internal reflection in clouds"
+            ],
+            ans: 2,
+            exp: "Starlight undergoes continuous refraction through atmospheric layers of varying optical densities, causing the apparent position and brightness to fluctuate."
+          },
+          {
+            year: "CBSE 2020",
+            q: "The clear sky appears blue to an observer on Earth because:",
+            options: [
+              "Blue light gets absorbed in the atmosphere",
+              "Ultraviolet radiations are absorbed in the atmosphere",
+              "Fine particles in the atmosphere scatter shorter-wavelength blue light much more strongly than red light",
+              "Blue light travels slower than all other colours in vacuum"
+            ],
+            ans: 2,
+            exp: "By Rayleigh scattering, smaller air molecules scatter shorter wavelengths (blue) much more effectively than longer wavelengths (red)."
+          },
+          {
+            year: "CBSE 2019",
+            q: "What is the near point (least distance of distinct vision) for a young adult with normal vision?",
+            options: ["25 m", "2.5 cm", "25 cm", "Infinity"],
+            ans: 2,
+            exp: "For a young adult with normal vision, the near point is about 25 cm and the far point is infinity."
+          }
+        ]
+      },
+      {
+        id: 11,
+        unit: "IV",
+        unitName: "Effects of Current",
+        unitMarks: 13,
+        title: "Electricity",
+        topics: "Ohm's Law, Resistivity, Series & Parallel Circuits, Joule's Heating, Power",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "Two resistors of 4 Ω and 6 Ω are connected in parallel across a 12 V battery. What is the equivalent resistance of the combination?",
+            options: ["10 Ω", "2.4 Ω", "5 Ω", "1.5 Ω"],
+            ans: 1,
+            exp: "1/Rp = 1/4 + 1/6 = (3 + 2)/12 = 5/12. Therefore Rp = 12/5 = 2.4 Ω."
+          },
+          {
+            year: "CBSE 2023",
+            q: "A wire of resistance R is stretched to double its original length without changing its volume. Its new resistance becomes:",
+            options: ["R / 2", "2R", "4R", "R / 4"],
+            ans: 2,
+            exp: "When length l becomes 2l at constant volume (A·l = constant), area A becomes A/2. Since R = ρ(l/A), new R' = ρ(2l / (A/2)) = 4R."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "1 kilowatt-hour (1 kWh), the commercial unit of electrical energy, is equal to:",
+            options: ["3.6 × 10⁵ J", "3.6 × 10⁶ J", "3.6 × 10³ J", "1000 J"],
+            ans: 1,
+            exp: "1 kWh = 1000 W × 3600 s = 3,600,000 J = 3.6 × 10⁶ J."
+          },
+          {
+            year: "CBSE 2020",
+            q: "An electric bulb is rated 220 V and 100 W. When it is operated on 110 V, the power consumed will be:",
+            options: ["100 W", "75 W", "50 W", "25 W"],
+            ans: 3,
+            exp: "Resistance R = V²/P = (220)² / 100 = 484 Ω. At V' = 110 V, P' = V'²/R = (110)² / 484 = 25 W (since P ∝ V², halving V quarters P)."
+          },
+          {
+            year: "CBSE 2019",
+            q: "Which of the following is NOT an expression for electric power P?",
+            options: ["P = V × I", "P = I²R", "P = V² / R", "P = I × R²"],
+            ans: 3,
+            exp: "Electric power P = VI = I²R = V²/R. Therefore, I × R² is incorrect."
+          }
+        ]
+      },
+      {
+        id: 12,
+        unit: "IV",
+        unitName: "Effects of Current",
+        unitMarks: 13,
+        title: "Magnetic Effects of Electric Current",
+        topics: "Field Lines, Right-Hand Thumb Rule, Solenoid, Fleming's Left-Hand Rule, AC/DC",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "Inside a long straight current-carrying solenoid, the magnetic field:",
+            options: [
+              "Is zero at all points",
+              "Decreases as we move towards its ends",
+              "Increases as we move towards its ends",
+              "Is the same (uniform) at all points"
+            ],
+            ans: 3,
+            exp: "Inside a current-carrying solenoid, the magnetic field lines are parallel straight lines, indicating that the magnetic field is uniform (same) at all points inside."
+          },
+          {
+            year: "CBSE 2023",
+            q: "According to Fleming's Left-Hand Rule, if the forefinger points in the direction of the magnetic field and the middle finger points in the direction of current, then the thumb points in the direction of:",
+            options: [
+              "Induced current",
+              "Force (motion) acting on the conductor",
+              "Magnetic field lines",
+              "Electron flow"
+            ],
+            ans: 1,
+            exp: "In Fleming's Left-Hand Rule: Forefinger = Field, Middle finger = Current, Thumb = Force/Motion on the conductor."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "What is the frequency of Alternating Current (AC) supplied for domestic use in India?",
+            options: ["60 Hz", "50 Hz", "100 Hz", "220 Hz"],
+            ans: 1,
+            exp: "In India, domestic AC power is supplied at 220 V and 50 Hz (changing direction 100 times per second)."
+          },
+          {
+            year: "CBSE 2020",
+            q: "In domestic electric circuits, the colour of insulation on the live wire, neutral wire, and earth wire (as per standard convention) are respectively:",
+            options: [
+              "Black, Red, Green",
+              "Red, Black, Green",
+              "Green, Red, Black",
+              "Red, Green, Black"
+            ],
+            ans: 1,
+            exp: "Standard colour coding: Live wire = Red, Neutral wire = Black, and Earth wire = Green."
+          },
+          {
+            year: "CBSE 2019",
+            q: "Which of the following properties of magnetic field lines is INCORRECT?",
+            options: [
+              "They emerge from the North pole and merge at the South pole outside a magnet.",
+              "They form closed continuous curves.",
+              "Two magnetic field lines can intersect each other at the poles.",
+              "Closer field lines indicate a stronger magnetic field."
+            ],
+            ans: 2,
+            exp: "Two magnetic field lines never intersect each other; if they did, a compass needle at the point of intersection would point in two directions simultaneously, which is impossible."
+          }
+        ]
+      },
+      {
+        id: 13,
+        unit: "V",
+        unitName: "Natural Resources",
+        unitMarks: 5,
+        title: "Our Environment",
+        topics: "Ecosystem, Food Webs, 10% Law, Biomagnification, Ozone Depletion",
+        questions: [
+          {
+            year: "CBSE 2024",
+            q: "In a food chain: Grass → Grasshopper → Frog → Snake → Eagle, if 5,000 J of energy is available to the grass from the Sun (as chemical energy stored in producers), how much energy will be available to the snake?",
+            options: ["500 J", "50 J", "5 J", "0.5 J"],
+            ans: 2,
+            exp: "By Lindeman's 10% law: Grass (5000 J) → Grasshopper (500 J) → Frog (50 J) → Snake (5 J)."
+          },
+          {
+            year: "CBSE 2023",
+            q: "In the food web: Seeds/Plants/Grass → Mice/Rabbit → Fox/Cat/Bear, identify the primary consumers:",
+            options: ["Mice and Bear", "Rabbit and Cat", "Rabbit and Fox", "Mice and Rabbit"],
+            ans: 3,
+            exp: "Primary consumers (herbivores) feed directly on producers (plants/grass/seeds). Here, Mice and Rabbit are primary consumers."
+          },
+          {
+            year: "CBSE 2021-22",
+            q: "The progressive increase in the concentration of harmful non-biodegradable chemicals like DDT at each successive trophic level of a food chain is called:",
+            options: [
+              "Eutrophication",
+              "Biological magnification",
+              "Biodegradation",
+              "Ecological succession"
+            ],
+            ans: 1,
+            exp: "Biological magnification (biomagnification) causes maximum accumulation of non-biodegradable pesticides in top-level consumers such as humans and eagles."
+          },
+          {
+            year: "CBSE 2020",
+            q: "Which synthetic chemicals are mainly responsible for the depletion of the ozone layer in the upper atmosphere?",
+            options: [
+              "Carbon dioxide (CO₂)",
+              "Chlorofluorocarbons (CFCs)",
+              "Methane (CH₄)",
+              "Sulphur dioxide (SO₂)"
+            ],
+            ans: 1,
+            exp: "CFCs used in refrigerators and fire extinguishers release chlorine atoms in the stratosphere that break down O₃ (ozone) molecules."
+          },
+          {
+            year: "CBSE 2019",
+            q: "Which of the following groups contains ONLY biodegradable items?",
+            options: [
+              "Grass, flowers, and plastic",
+              "Fruit peels, cake, and lime juice",
+              "Wood, grass, and glass",
+              "Polythene, leather, and wood"
+            ],
+            ans: 1,
+            exp: "Fruit peels, cake, and lime juice are organic substances that can be broken down by decomposers (microorganisms)."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'cbse_c10_science_pyq_progress_v1';
+    let progress = loadProgress();
+    let currentUnitFilter = 'all';
+    let searchQuery = '';
+
+    let activeQuiz = null; // { title, unitBadge, modeBadge, chapterId|null, questions: [], answers: [], marked: [], currentIdx: 0, secondsLeft: 0, totalSeconds: 0, paused: false, instantMode: false }
+    let timerInterval = null;
+    let lastResult = null;
+    let reviewFilter = 'all';
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // =========================================================================
+    // MODAL HELPER (No window.alert / window.confirm)
+    // =========================================================================
+    let modalConfirmCallback = null;
+    function openModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalConfirmBtn').textContent = confirmLabel;
+      modalConfirmCallback = onConfirm;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (typeof modalConfirmCallback === 'function') {
+        modalConfirmCallback();
+      }
+      closeModal();
+    });
+
+    // =========================================================================
+    // VIEW SWITCHING
+    // =========================================================================
+    function showView(viewId) {
+      ['dashboardView', 'quizView', 'resultsView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      const navHomeBtn = document.getElementById('navHomeBtn');
+      navHomeBtn.classList.toggle('hidden', viewId === 'dashboardView');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // DASHBOARD RENDERING
+    // =========================================================================
+    function renderDashboard() {
+      const grid = document.getElementById('chapterGrid');
+      const noMsg = document.getElementById('noChaptersMsg');
+
+      // Update summary stats
+      const attemptedKeys = Object.keys(progress).filter(k => progress[k] && typeof progress[k].bestScore === 'number');
+      document.getElementById('statAttempted').textContent = `${attemptedKeys.length} / ${CHAPTERS.length}`;
+      if (attemptedKeys.length > 0) {
+        const avg = Math.round(
+          attemptedKeys.reduce((acc, k) => acc + (progress[k].bestScore / progress[k].total) * 100, 0) / attemptedKeys.length
+        );
+        document.getElementById('statAvgScore').textContent = `${avg}%`;
+      } else {
+        document.getElementById('statAvgScore').textContent = '0%';
+      }
+
+      const filtered = CHAPTERS.filter(ch => {
+        const unitMatch = currentUnitFilter === 'all' || ch.unit === currentUnitFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const searchMatch = !q || ch.title.toLowerCase().includes(q) || ch.topics.toLowerCase().includes(q) || (`ch ${ch.id}`).includes(q) || (`${ch.id}`).includes(q);
+        return unitMatch && searchMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noMsg.classList.remove('hidden');
+        return;
+      }
+
+      noMsg.classList.add('hidden');
+      const unitColors = {
+        I: 'bg-purple-50 text-purple-700 border-purple-200',
+        II: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        III: 'bg-amber-50 text-amber-700 border-amber-200',
+        IV: 'bg-sky-50 text-sky-700 border-sky-200',
+        V: 'bg-teal-50 text-teal-700 border-teal-200'
+      };
+
+      grid.innerHTML = filtered.map(ch => {
+        const p = progress[ch.id];
+        const scoreBadge = p
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Best: ${p.bestScore}/${p.total}</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Not Attempted</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${unitColors[ch.unit]}">
+                  Unit ${ch.unit} • ${ch.unitMarks}M
+                </span>
+                ${scoreBadge}
+              </div>
+              <div>
+                <div class="text-xs font-bold text-indigo-600 uppercase tracking-wide">Chapter ${ch.id}</div>
+                <h3 class="text-base font-bold text-slate-900 mt-0.5 leading-snug">${ch.title}</h3>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">${ch.topics}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-600">${ch.questions.length} PYQs • 10 Min</span>
+              <button data-start-ch="${ch.id}" class="start-ch-btn px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition">
+                ${p ? 'Retake Mock' : 'Start Mock'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Event delegation for chapter cards
+    document.getElementById('chapterGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.start-ch-btn');
+      if (!btn) return;
+      const chId = Number(btn.getAttribute('data-start-ch'));
+      startChapterQuiz(chId);
+    });
+
+    // Unit filter pills
+    document.getElementById('unitFilters').addEventListener('click', (e) => {
+      const pill = e.target.closest('.unit-pill');
+      if (!pill) return;
+      currentUnitFilter = pill.getAttribute('data-unit');
+      document.querySelectorAll('.unit-pill').forEach(el => {
+        const active = el.getAttribute('data-unit') === currentUnitFilter;
+        el.className = active
+          ? 'unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition'
+          : 'unit-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+      });
+      renderDashboard();
+    });
+
+    document.getElementById('chapterSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderDashboard();
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      openModal(
+        'Reset All Progress?',
+        'This will clear all saved chapter scores and attempt history from your browser.',
+        'Reset',
+        () => {
+          progress = {};
+          saveProgress();
+          renderDashboard();
+        }
+      );
+    });
+
+    document.getElementById('navHomeBtn').addEventListener('click', () => {
+      if (!document.getElementById('quizView').classList.contains('hidden')) {
+        openModal(
+          'Leave Active Mock Test?',
+          'Your current test answers will not be saved if you return to the chapter list now.',
+          'Leave Test',
+          () => {
+            stopTimer();
+            activeQuiz = null;
+            showView('dashboardView');
+            renderDashboard();
+          }
+        );
+      } else {
+        showView('dashboardView');
+        renderDashboard();
+      }
+    });
+
+    // =========================================================================
+    // QUIZ ENGINE
+    // =========================================================================
+    function startChapterQuiz(chId) {
+      const ch = CHAPTERS.find(c => c.id === chId);
+      if (!ch) return;
+      const questions = ch.questions.map(q => ({ ...q, chapterId: ch.id, chapterTitle: ch.title }));
+      initQuiz({
+        title: `Ch ${ch.id}: ${ch.title}`,
+        unitBadge: `Unit ${ch.unit} (${ch.unitMarks}M)`,
+        modeBadge: 'Chapter PYQ Mock',
+        chapterId: ch.id,
+        questions,
+        minutes: 10
+      });
+    }
+
+    document.getElementById('startFullMockBtn').addEventListener('click', () => {
+      // Pick 20 PYQs across all 13 chapters (at least 1 from each chapter + 7 more shuffled)
+      const allQs = [];
+      const extraPool = [];
+      CHAPTERS.forEach(ch => {
+        const shuffled = [...ch.questions].sort(() => Math.random() - 0.5);
+        allQs.push({ ...shuffled[0], chapterId: ch.id, chapterTitle: ch.title });
+        shuffled.slice(1).forEach(q => extraPool.push({ ...q, chapterId: ch.id, chapterTitle: ch.title }));
+      });
+      extraPool.sort(() => Math.random() - 0.5);
+      const selected = [...allQs, ...extraPool.slice(0, 7)].sort(() => Math.random() - 0.5);
+
+      initQuiz({
+        title: 'Full Syllabus CBSE Science — Section A PYQ Mock',
+        unitBadge: 'All 5 Units (80M)',
+        modeBadge: '20 PYQs Mixed',
+        chapterId: null,
+        questions: selected,
+        minutes: 25
+      });
+    });
+
+    function initQuiz({ title, unitBadge, modeBadge, chapterId, questions, minutes }) {
+      stopTimer();
+      const totalSeconds = minutes * 60;
+      activeQuiz = {
+        title,
+        unitBadge,
+        modeBadge,
+        chapterId,
+        questions,
+        answers: new Array(questions.length).fill(null),
+        marked: new Array(questions.length).fill(false),
+        currentIdx: 0,
+        secondsLeft: totalSeconds,
+        totalSeconds,
+        paused: false,
+        instantMode: document.getElementById('instantModeToggle').checked
+      };
+
+      document.getElementById('quizTitle').textContent = title;
+      document.getElementById('quizUnitBadge').textContent = unitBadge;
+      document.getElementById('quizModeBadge').textContent = modeBadge;
+      document.getElementById('pauseTimerBtn').textContent = 'Pause';
+
+      showView('quizView');
+      renderQuizQuestion();
+      startTimer();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      document.getElementById('timerDisplay').textContent = formatTime(activeQuiz.secondsLeft);
+      timerInterval = setInterval(() => {
+        if (!activeQuiz || activeQuiz.paused) return;
+        activeQuiz.secondsLeft -= 1;
+        document.getElementById('timerDisplay').textContent = formatTime(Math.max(0, activeQuiz.secondsLeft));
+        if (activeQuiz.secondsLeft <= 0) {
+          stopTimer();
+          finalizeQuiz();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    document.getElementById('pauseTimerBtn').addEventListener('click', () => {
+      if (!activeQuiz) return;
+      activeQuiz.paused = !activeQuiz.paused;
+      document.getElementById('pauseTimerBtn').textContent = activeQuiz.paused ? 'Resume' : 'Pause';
+    });
+
+    document.getElementById('instantModeToggle').addEventListener('change', (e) => {
+      if (!activeQuiz) return;
+      activeQuiz.instantMode = e.target.checked;
+      renderQuizQuestion();
+    });
+
+    function renderQuizQuestion() {
+      if (!activeQuiz) return;
+      const idx = activeQuiz.currentIdx;
+      const qObj = activeQuiz.questions[idx];
+      const userAns = activeQuiz.answers[idx];
+      const total = activeQuiz.questions.length;
+
+      document.getElementById('questionCounter').textContent = `Question ${idx + 1} of ${total}`;
+      document.getElementById('questionChapterTag').textContent = `Ch ${qObj.chapterId}: ${qObj.chapterTitle}`;
+      document.getElementById('pyqYearBadge').textContent = qObj.year;
+
+      // Render question text preserving line breaks safely
+      const qEl = document.getElementById('questionText');
+      qEl.innerHTML = escapeHtml(qObj.q).replace(/\n/g, '<br />');
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('optionsContainer');
+      optContainer.innerHTML = qObj.options.map((opt, i) => {
+        const isSelected = userAns === i;
+        let classes = 'option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 text-sm sm:text-base ';
+        let badgeClasses = 'w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ';
+
+        if (activeQuiz.instantMode && userAns !== null) {
+          if (i === qObj.ans) {
+            classes += 'border-emerald-500 bg-emerald-50 text-emerald-950';
+            badgeClasses += 'bg-emerald-600 text-white';
+          } else if (isSelected && i !== qObj.ans) {
+            classes += 'border-rose-500 bg-rose-50 text-rose-950';
+            badgeClasses += 'bg-rose-600 text-white';
+          } else {
+            classes += 'border-slate-200 bg-white text-slate-600 opacity-75';
+            badgeClasses += 'bg-slate-100 text-slate-600';
+          }
+        } else if (isSelected) {
+          classes += 'border-indigo-600 bg-indigo-50 text-indigo-950';
+          badgeClasses += 'bg-indigo-600 text-white';
+        } else {
+          classes += 'border-slate-200 bg-white text-slate-800';
+          badgeClasses += 'bg-slate-100 text-slate-700';
+        }
+
+        return `
+          <button data-opt-idx="${i}" class="${classes}">
+            <span class="${badgeClasses}">${labels[i]}</span>
+            <span class="pt-0.5 leading-snug">${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Instant explanation box
+      const expBox = document.getElementById('instantExplanationBox');
+      if (activeQuiz.instantMode && userAns !== null) {
+        const isRight = userAns === qObj.ans;
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+        expBox.classList.add(
+          isRight ? 'bg-emerald-50' : 'bg-rose-50',
+          isRight ? 'border-emerald-200' : 'border-rose-200',
+          isRight ? 'text-emerald-900' : 'text-rose-900'
+        );
+        expBox.innerHTML = `
+          <div class="font-bold">${isRight ? '✓ Correct Answer!' : `✗ Incorrect — Correct option is (${labels[qObj.ans]})`}</div>
+          <div class="text-slate-700 leading-relaxed">${escapeHtml(qObj.exp)}</div>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Buttons state
+      document.getElementById('prevQuestionBtn').disabled = idx === 0;
+      document.getElementById('nextQuestionBtn').textContent = idx === total - 1 ? 'Save Answer' : 'Save & Next →';
+      const markBtn = document.getElementById('markReviewBtn');
+      markBtn.textContent = activeQuiz.marked[idx] ? 'Unmark Review' : 'Mark for Review';
+
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById('questionPalette');
+      const answeredCount = activeQuiz.answers.filter(a => a !== null).length;
+      document.getElementById('paletteAnsweredCount').textContent = `${answeredCount} / ${activeQuiz.questions.length} Answered`;
+
+      palette.innerHTML = activeQuiz.questions.map((_, i) => {
+        const isCurrent = i === activeQuiz.currentIdx;
+        const isAnswered = activeQuiz.answers[i] !== null;
+        const isMarked = activeQuiz.marked[i];
+
+        let cls = 'h-9 rounded-lg font-bold text-xs transition flex items-center justify-center ';
+        if (isCurrent) {
+          cls += 'bg-indigo-600 text-white ring-2 ring-indigo-300';
+        } else if (isMarked) {
+          cls += 'bg-amber-400 text-amber-950';
+        } else if (isAnswered) {
+          cls += 'bg-emerald-500 text-white';
+        } else {
+          cls += 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+        return `<button data-jump-idx="${i}" class="${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    document.getElementById('optionsContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-opt-idx]');
+      if (!btn || !activeQuiz) return;
+      const optIdx = Number(btn.getAttribute('data-opt-idx'));
+      activeQuiz.answers[activeQuiz.currentIdx] = optIdx;
+      renderQuizQuestion();
+    });
+
+    document.getElementById('questionPalette').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-jump-idx]');
+      if (!btn || !activeQuiz) return;
+      activeQuiz.currentIdx = Number(btn.getAttribute('data-jump-idx'));
+      renderQuizQuestion();
+    });
+
+    document.getElementById('prevQuestionBtn').addEventListener('click', () => {
+      if (!activeQuiz || activeQuiz.currentIdx === 0) return;
+      activeQuiz.currentIdx -= 1;
+      renderQuizQuestion();
+    });
+
+    document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+      if (!activeQuiz) return;
+      if (activeQuiz.currentIdx < activeQuiz.questions.length - 1) {
+        activeQuiz.currentIdx += 1;
+        renderQuizQuestion();
+      } else {
+        renderPalette();
+      }
+    });
+
+    document.getElementById('clearResponseBtn').addEventListener('click', () => {
+      if (!activeQuiz) return;
+      activeQuiz.answers[activeQuiz.currentIdx] = null;
+      renderQuizQuestion();
+    });
+
+    document.getElementById('markReviewBtn').addEventListener('click', () => {
+      if (!activeQuiz) return;
+      activeQuiz.marked[activeQuiz.currentIdx] = !activeQuiz.marked[activeQuiz.currentIdx];
+      renderQuizQuestion();
+    });
+
+    document.getElementById('submitQuizBtn').addEventListener('click', () => {
+      if (!activeQuiz) return;
+      const unanswered = activeQuiz.answers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        openModal(
+          'Submit Mock Test?',
+          `You still have ${unanswered} unanswered question${unanswered > 1 ? 's' : ''}. Do you want to submit now and view your PYQ solutions?`,
+          'Submit Test',
+          finalizeQuiz
+        );
+      } else {
+        finalizeQuiz();
+      }
+    });
+
+    // =========================================================================
+    // RESULTS & REVIEW
+    // =========================================================================
+    function finalizeQuiz() {
+      if (!activeQuiz) return;
+      stopTimer();
+
+      const total = activeQuiz.questions.length;
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+
+      activeQuiz.questions.forEach((q, i) => {
+        const a = activeQuiz.answers[i];
+        if (a === null) unattempted += 1;
+        else if (a === q.ans) correct += 1;
+        else incorrect += 1;
+      });
+
+      const elapsed = Math.max(1, activeQuiz.totalSeconds - Math.max(0, activeQuiz.secondsLeft));
+      const accuracy = Math.round((correct / total) * 100);
+
+      if (activeQuiz.chapterId !== null) {
+        const prev = progress[activeQuiz.chapterId];
+        progress[activeQuiz.chapterId] = {
+          bestScore: prev ? Math.max(prev.bestScore, correct) : correct,
+          lastScore: correct,
+          total
+        };
+        saveProgress();
+      }
+
+      lastResult = {
+        title: activeQuiz.title,
+        chapterId: activeQuiz.chapterId,
+        questions: activeQuiz.questions,
+        answers: activeQuiz.answers,
+        correct,
+        incorrect,
+        unattempted,
+        total,
+        accuracy,
+        elapsed
+      };
+
+      document.getElementById('resultTitle').textContent = lastResult.title;
+      document.getElementById('resultSubtitle').textContent =
+        accuracy >= 80
+          ? 'Excellent board-level readiness! Keep revising NCERT key points.'
+          : accuracy >= 50
+            ? 'Good attempt! Review the incorrect PYQs below to strengthen weak concepts.'
+            : 'Needs revision — read the NCERT explanations below and retake the mock.';
+
+      document.getElementById('resScore').textContent = `${correct} / ${total}`;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resIncorrect').textContent = `${incorrect}`;
+      document.getElementById('resTime').textContent = formatTime(elapsed);
+
+      reviewFilter = 'all';
+      updateReviewTabStyles();
+      renderReviewList();
+      showView('resultsView');
+    }
+
+    function updateReviewTabStyles() {
+      document.querySelectorAll('.rev-tab').forEach(tab => {
+        const active = tab.getAttribute('data-filter') === reviewFilter;
+        tab.className = active
+          ? 'rev-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white'
+          : 'rev-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200';
+      });
+    }
+
+    document.getElementById('reviewFilterTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.rev-tab');
+      if (!tab) return;
+      reviewFilter = tab.getAttribute('data-filter');
+      updateReviewTabStyles();
+      renderReviewList();
+    });
+
+    function renderReviewList() {
+      if (!lastResult) return;
+      const list = document.getElementById('reviewList');
+      const labels = ['A', 'B', 'C', 'D'];
+
+      const items = lastResult.questions
+        .map((q, i) => ({ q, i, userAns: lastResult.answers[i] }))
+        .filter(({ q, userAns }) => {
+          if (reviewFilter === 'correct') return userAns === q.ans;
+          if (reviewFilter === 'incorrect') return userAns !== null && userAns !== q.ans;
+          if (reviewFilter === 'unattempted') return userAns === null;
+          return true;
+        });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No questions in this filter category.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(({ q, i, userAns }) => {
+        const isCorrect = userAns === q.ans;
+        const isUnattempted = userAns === null;
+        const statusBadge = isUnattempted
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Unattempted</span>`
+          : isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Correct</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✗ Incorrect</span>`;
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = 'p-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2 ';
+          if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold';
+          } else if (idx === userAns && idx !== q.ans) {
+            cls += 'bg-rose-50 border-rose-300 text-rose-950';
+          } else {
+            cls += 'bg-slate-50 border-slate-200 text-slate-600';
+          }
+          return `<div class="${cls}"><span class="font-bold">${labels[idx]}.</span><span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-900">Q${i + 1}</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold">${q.year}</span>
+                <span class="text-xs text-slate-500">Ch ${q.chapterId}: ${q.chapterTitle}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${escapeHtml(q.q).replace(/\n/g, '<br />')}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <span class="font-bold text-indigo-900">NCERT Explanation:</span> ${escapeHtml(q.exp)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('retakeQuizBtn').addEventListener('click', () => {
+      if (!lastResult) return;
+      if (lastResult.chapterId !== null) {
+        startChapterQuiz(lastResult.chapterId);
+      } else {
+        document.getElementById('startFullMockBtn').click();
+      }
+    });
+
+    document.getElementById('backToDashboardBtn').addEventListener('click', () => {
+      showView('dashboardView');
+      renderDashboard();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Initial render
+    renderDashboard();
+  </script>
+</body>
+</html>
