@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoardPrep 086 — CBSE Class 10 Science Study Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-ed backdrop-blur" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Drawer Toggle + Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="openDrawerBtn" class="p-2 rounded-xl subtle-box hover:opacity-85 transition shrink-0" aria-label="Open chapters menu" title="Chapters Quick Jump">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <button data-nav="home" class="flex items-center gap-2.5 text-left min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-stone-900 dark:bg-teal-600 text-amber-50 flex items-center justify-center font-extrabold text-xs tracking-wider shrink-0">
+            086
+          </div>
+          <div class="min-w-0">
+            <div id="brandNameText" class="text-sm sm:text-base font-extrabold tracking-tight truncate">BoardPrep 086</div>
+            <div id="brandTaglineText" class="text-[11px] text-mut truncate hidden sm:block">CBSE Class 10 Science Studio</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center: Simplified Single-Line Navigation -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 p-1 rounded-xl subtle-box">
+        <button data-nav="home" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition">Home</button>
+        <button data-nav="mcq" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition">MCQs <span id="navMcqCount" class="opacity-70">(181)</span></button>
+        <button data-nav="case" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition">Case Studies <span id="navCaseCount" class="opacity-70">(60)</span></button>
+        <button data-nav="subjective" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition">Subjective <span id="navSubjCount" class="opacity-70">(116)</span></button>
+        <button data-nav="syllabus" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition">Syllabus</button>
+        <button data-nav="progress" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition">Progress</button>
+      </nav>
+
+      <!-- Right: Exam Presets + Theme Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openPresetModalBtn" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition whitespace-nowrap">
+          Exam Presets
+        </button>
+        <button id="themeToggleBtn" class="p-2 rounded-xl subtle-box hover:opacity-85 transition" aria-label="Toggle Light or Dark Mode" title="Switch Light / Dark Mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+        <button id="resetProgressBtn" class="hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Strip -->
+    <div class="lg:hidden border-t border-ed px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button data-nav="home" class="nav-pill-mob whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Home</button>
+      <button data-nav="mcq" class="nav-pill-mob whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">MCQs</button>
+      <button data-nav="case" class="nav-pill-mob whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Case Studies</button>
+      <button data-nav="subjective" class="nav-pill-mob whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Subjective</button>
+      <button data-nav="syllabus" class="nav-pill-mob whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Syllabus</button>
+      <button data-nav="progress" class="nav-pill-mob whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold">Progress</button>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT CHAPTER DRAWER -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs"></div>
+  <aside id="chapterDrawer" class="fixed top-0 left-0 z-50 h-screen w-80 max-w-[85vw] bg-stone-900 text-stone-100 flex flex-col transform -translate-x-full transition-transform duration-200 ease-out shadow-2xl">
+    <div class="h-16 px-5 flex items-center justify-between border-b border-stone-800 shrink-0">
+      <div>
+        <div class="text-sm font-bold text-amber-50">Chapters (1–13)</div>
+        <div class="text-[11px] text-stone-400">Rationalized NCERT Syllabus</div>
+      </div>
+      <button id="closeDrawerBtn" class="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800" aria-label="Close drawer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="drawerChapterList" class="flex-1 overflow-y-auto drawer-scroll p-3 space-y-1"></div>
+    <div class="p-3.5 border-t border-stone-800 space-y-2">
+      <button id="drawerPresetBtn" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold transition">
+        Launch Exam Preset
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="homeView" class="space-y-8">
+      <!-- Editorial Hero -->
+      <div class="surface-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full subtle-box text-xs font-semibold text-sec">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+            CBSE Class 10 Science • Code 086 (2026–27)
+          </div>
+          <h1 class="font-editorial text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
+            Focused Board Exam Preparation, Built on Official Marking Schemes.
+          </h1>
+          <p class="text-sm sm:text-base text-sec leading-relaxed max-w-2xl">
+            Practice 357 NCERT-verified questions across all 13 chapters: timed PYQ mocks, 4-mark case studies with real diagrams, and step-wise subjective answers with mark splits.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button id="heroQuickMockBtn" class="px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">
+              Start 20-Q Board Mock
+            </button>
+            <button data-nav="mcq" class="px-5 py-3 rounded-xl subtle-box hover:opacity-85 text-sm font-bold transition">
+              Browse Chapters
+            </button>
+            <button data-nav="subjective" class="px-5 py-3 rounded-xl subtle-box hover:opacity-85 text-sm font-bold transition">
+              Marking Scheme Bank
+            </button>
+          </div>
+        </div>
+
+        <!-- Readiness & Inventory Panel -->
+        <div class="lg:col-span-5 rounded-2xl bg-stone-900 text-stone-100 p-6 space-y-5 shadow-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Board Readiness</div>
+              <div id="homeReadinessPct" class="text-3xl font-extrabold mt-0.5 text-white">0%</div>
+            </div>
+            <button data-nav="progress" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-semibold text-stone-200 transition">
+              View Analytics
+            </button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-stone-800 overflow-hidden">
+            <div id="homeReadinessBar" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-stone-800/90 p-3.5 border border-stone-700/70">
+              <div class="text-[11px] text-stone-400 font-medium">Total Questions</div>
+              <div id="homeStatTotal" class="text-xl font-extrabold text-white mt-0.5">357</div>
+            </div>
+            <div class="rounded-xl bg-stone-800/90 p-3.5 border border-stone-700/70">
+              <div class="text-[11px] text-stone-400 font-medium">PYQ MCQs</div>
+              <div id="homeStatMcq" class="text-xl font-extrabold text-white mt-0.5">181</div>
+            </div>
+            <div class="rounded-xl bg-stone-800/90 p-3.5 border border-stone-700/70">
+              <div class="text-[11px] text-stone-400 font-medium">Case-Based</div>
+              <div id="homeStatCase" class="text-xl font-extrabold text-white mt-0.5">60</div>
+            </div>
+            <div class="rounded-xl bg-stone-800/90 p-3.5 border border-stone-700/70">
+              <div class="text-[11px] text-stone-400 font-medium">Subjective MS</div>
+              <div id="homeStatSubj" class="text-xl font-extrabold text-white mt-0.5">116</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Presets Strip -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold">Timed Exam Presets</h2>
+            <p class="text-xs text-mut">Simulate real CBSE board conditions or run a focused unit sprint</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button data-preset="quick20" class="preset-btn text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition space-y-1.5">
+            <div class="text-xs font-bold text-teal-700 dark:text-teal-400 uppercase tracking-wide">25 Minutes • 20 MCQs</div>
+            <div class="text-sm font-bold">Full Syllabus Board Sprint</div>
+            <p class="text-xs text-sec">Balanced mix across all 13 chapters with board-level PYQs.</p>
+          </button>
+          <button data-preset="paper80" class="preset-btn text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition space-y-1.5">
+            <div class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wide">45 Minutes • 32 Questions</div>
+            <div class="text-sm font-bold">Board Objective Simulation (Bio + Chem + Phy)</div>
+            <p class="text-xs text-sec">20 MCQs + 3 Case Studies (1 Bio, 1 Chem, 1 Phy) — 32 Qs.</p>
+          </button>
+          <button data-preset="chem25" class="preset-btn text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition space-y-1.5">
+            <div class="text-xs font-bold text-stone-600 dark:text-stone-300 uppercase tracking-wide">30 Minutes • 25 MCQs</div>
+            <div class="text-sm font-bold">Chemistry Unit I Mastery (Ch 1–4)</div>
+            <p class="text-xs text-sec">High-weightage 25-mark unit drill including Carbon &amp; Compounds.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unit Weightage Grid -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold">CBSE Unit-Wise Weightage (80 Theory Marks)</h2>
+            <p class="text-xs text-mut">Select a unit to practice its chapter-wise mock tests</p>
+          </div>
+          <button data-nav="syllabus" class="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline">Full 80-Mark Blueprint</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <button data-unit-jump="I" class="text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition">
+            <div class="text-xs font-bold text-teal-700 dark:text-teal-400">Unit I • 25 Marks</div>
+            <div class="text-sm font-bold mt-1">Chemical Substances</div>
+            <div class="text-[11px] text-mut mt-1">Chapters 1–4</div>
+          </button>
+          <button data-unit-jump="II" class="text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition">
+            <div class="text-xs font-bold text-teal-700 dark:text-teal-400">Unit II • 25 Marks</div>
+            <div class="text-sm font-bold mt-1">World of Living</div>
+            <div class="text-[11px] text-mut mt-1">Chapters 5–8</div>
+          </button>
+          <button data-unit-jump="III" class="text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition">
+            <div class="text-xs font-bold text-teal-700 dark:text-teal-400">Unit III • 12 Marks</div>
+            <div class="text-sm font-bold mt-1">Natural Phenomena</div>
+            <div class="text-[11px] text-mut mt-1">Chapters 9–10</div>
+          </button>
+          <button data-unit-jump="IV" class="text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition">
+            <div class="text-xs font-bold text-teal-700 dark:text-teal-400">Unit IV • 13 Marks</div>
+            <div class="text-sm font-bold mt-1">Effects of Current</div>
+            <div class="text-[11px] text-mut mt-1">Chapters 11–12</div>
+          </button>
+          <button data-unit-jump="V" class="text-left rounded-2xl subtle-box p-4 hover:border-teal-600 transition">
+            <div class="text-xs font-bold text-teal-700 dark:text-teal-400">Unit V • 5 Marks</div>
+            <div class="text-sm font-bold mt-1">Natural Resources</div>
+            <div class="text-[11px] text-mut mt-1">Chapter 13</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Chapters -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="surface-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Chapter 4 Practice Set</span>
+            <h3 class="text-lg font-extrabold">Carbon and its Compounds</h3>
+            <p class="text-xs sm:text-sm text-sec leading-relaxed">
+              42 MCQs, 3 Case Studies, and 35 CBSE Marking Scheme subjective Q&amp;As with structural formulas, electron-dot diagrams, and micelle diagram.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-jump-mcq="4" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">42 MCQs</button>
+            <button data-jump-subj="4" class="px-4 py-2 rounded-xl subtle-box hover:opacity-85 text-xs font-bold transition">35 CBSE MS Q&amp;As</button>
+          </div>
+        </div>
+        <div class="surface-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">Chapter 8 Practice Set</span>
+            <h3 class="text-lg font-extrabold">Heredity</h3>
+            <p class="text-xs sm:text-sm text-sec leading-relaxed">
+              31 PYQ MCQs, 1 Case Study, and 48 subjective Q&amp;As with Punnett square diagram, Mendel's ratios quick table, and examiner tips.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-jump-mcq="8" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">31 MCQs</button>
+            <button data-jump-subj="8" class="px-4 py-2 rounded-xl subtle-box hover:opacity-85 text-xs font-bold transition">48 Subjective + Notes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MCQ & CASE HUB ==================== -->
+    <section id="hubView" class="hidden space-y-6">
+      <div class="surface-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 id="hubTitle" class="text-xl sm:text-2xl font-extrabold">Chapter-Wise MCQ Mock Tests</h1>
+          <p id="hubSubtitle" class="text-xs sm:text-sm text-sec mt-0.5">Filter by unit or search any chapter topic</p>
+        </div>
+        <div class="relative w-full md:w-72">
+          <input id="hubSearchInput" type="text" placeholder="Search chapter or topic..." class="w-full pl-9 pr-3 py-2 rounded-xl subtle-box text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <svg class="w-4 h-4 text-mut absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button data-unit="all" class="unit-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition">All Units</button>
+        <button data-unit="I" class="unit-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Unit I: Chemistry (25M)</button>
+        <button data-unit="II" class="unit-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Unit II: Biology (25M)</button>
+        <button data-unit="III" class="unit-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Unit III: Optics (12M)</button>
+        <button data-unit="IV" class="unit-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Unit IV: Current (13M)</button>
+        <button data-unit="V" class="unit-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Unit V: Environment (5M)</button>
+      </div>
+
+      <div id="hubGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      <div id="hubEmpty" class="hidden surface-card rounded-2xl p-10 text-center text-sm text-mut">No chapters match your search or unit filter.</div>
+    </section>
+
+    <!-- ==================== VIEW: SUBJECTIVE STUDIO ==================== -->
+    <section id="subjectiveView" class="hidden space-y-6">
+      <div class="surface-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">CBSE Marking Scheme Subjective Studio</span>
+          <h1 id="subjHeading" class="text-xl font-extrabold mt-0.5">Chapter 4: Carbon and its Compounds</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="subjChapterSelect" class="px-3 py-2 rounded-xl subtle-box text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-600"></select>
+          <button id="subjToggleAllBtn" class="px-3.5 py-2 rounded-xl subtle-box hover:opacity-85 text-xs font-bold transition">Expand All</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-3 surface-card rounded-2xl p-3 space-y-1 hidden lg:block">
+          <div class="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-mut">Chapters</div>
+          <div id="subjSideList" class="space-y-1"></div>
+        </aside>
+
+        <div class="lg:col-span-9 space-y-4">
+          <div class="surface-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div id="ch8Pills" class="hidden flex flex-wrap gap-1.5">
+              <button data-rev-sec="all" class="rev-sec-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white">All (48)</button>
+              <button data-rev-sec="A" class="rev-sec-pill px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box">1M VSA</button>
+              <button data-rev-sec="B" class="rev-sec-pill px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box">2M SA-I</button>
+              <button data-rev-sec="C" class="rev-sec-pill px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box">3M SA-II</button>
+              <button data-rev-sec="D" class="rev-sec-pill px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box">5M LA</button>
+              <button data-rev-sec="E" class="rev-sec-pill px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box">PYQs</button>
+            </div>
+            <input id="subjSearchInput" type="text" placeholder="Search questions, equations, keywords..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl subtle-box text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div id="ch8QuickBox" class="hidden surface-card rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-extrabold">Heredity Quick Revision &amp; Examiner Tips</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="border-b border-ed text-mut"><th class="py-2 pr-3">Concept</th><th class="py-2">Key Point</th></tr></thead>
+                <tbody id="ch8FactsBody" class="divide-y divide-stone-200 dark:divide-stone-800"></tbody>
+              </table>
+            </div>
+            <ul id="ch8TipsList" class="list-disc pl-5 text-xs text-sec space-y-1"></ul>
+          </div>
+
+          <div id="subjQaList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SYLLABUS ==================== -->
+    <section id="syllabusView" class="hidden space-y-6">
+      <!-- Header & Annual Course Structure -->
+      <div class="surface-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">Official CBSE Curriculum 2026–27</span>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold mt-0.5">Science (Subject Code – 086) Syllabus</h1>
+            <p class="text-xs text-mut mt-1">Class X Annual Examination • Time: 03 Hours • Theory: 80 Marks + Internal Assessment: 20 Marks = 100 Marks</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <a href="#syl-units" class="px-3 py-1.5 rounded-lg subtle-box hover:opacity-80">Units &amp; Topics</a>
+            <a href="#syl-design" class="px-3 py-1.5 rounded-lg subtle-box hover:opacity-80">Paper Design</a>
+            <a href="#syl-practicals" class="px-3 py-1.5 rounded-lg subtle-box hover:opacity-80">14 Practicals</a>
+            <a href="#syl-books" class="px-3 py-1.5 rounded-lg subtle-box hover:opacity-80">Books</a>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-ed text-mut">
+                <th class="py-2.5 pr-3">Unit No.</th>
+                <th class="py-2.5 pr-3">Unit Name</th>
+                <th class="py-2.5 pr-3">Theme</th>
+                <th class="py-2.5 text-right">Marks</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+              <tr><td class="py-2.5 pr-3 font-bold">I</td><td class="py-2.5 pr-3 font-semibold">Chemical Substances – Nature and Behaviour</td><td class="py-2.5 pr-3 text-sec">Materials</td><td class="py-2.5 text-right font-bold">25</td></tr>
+              <tr><td class="py-2.5 pr-3 font-bold">II</td><td class="py-2.5 pr-3 font-semibold">World of Living</td><td class="py-2.5 pr-3 text-sec">The World of the Living</td><td class="py-2.5 text-right font-bold">25</td></tr>
+              <tr><td class="py-2.5 pr-3 font-bold">III</td><td class="py-2.5 pr-3 font-semibold">Natural Phenomena</td><td class="py-2.5 pr-3 text-sec">Natural Phenomena</td><td class="py-2.5 text-right font-bold">12</td></tr>
+              <tr><td class="py-2.5 pr-3 font-bold">IV</td><td class="py-2.5 pr-3 font-semibold">Effects of Current</td><td class="py-2.5 pr-3 text-sec">How Things Work</td><td class="py-2.5 text-right font-bold">13</td></tr>
+              <tr><td class="py-2.5 pr-3 font-bold">V</td><td class="py-2.5 pr-3 font-semibold">Natural Resources</td><td class="py-2.5 pr-3 text-sec">Natural Resources</td><td class="py-2.5 text-right font-bold">05</td></tr>
+              <tr class="font-bold"><td class="py-2.5 pr-3" colspan="3">Theory Total</td><td class="py-2.5 text-right">80</td></tr>
+              <tr><td class="py-2.5 pr-3 font-semibold" colspan="3">Internal Assessment (Periodic 05 + Multiple 05 + Portfolio 05 + Practical Work 05)</td><td class="py-2.5 text-right font-bold">20</td></tr>
+              <tr class="font-extrabold text-teal-700 dark:text-teal-400"><td class="py-2.5 pr-3" colspan="3">Grand Total</td><td class="py-2.5 text-right">100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Question Paper Design & Competencies -->
+      <div id="syl-design" class="surface-card rounded-2xl p-6 space-y-5">
+        <div>
+          <h2 class="text-base font-extrabold">Question Paper Design (Theory – 80 Marks)</h2>
+          <p class="text-xs text-mut mt-0.5">39 Questions across Biology, Chemistry &amp; Physics • ~33% internal choice • Includes VSA/Objective, Assertion–Reasoning, SA, LA &amp; Source/Case/Passage-based questions</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-ed text-mut">
+                <th class="py-2.5 pr-3">Part</th><th class="py-2.5 pr-3">Subject</th><th class="py-2.5 pr-3">Q. Nos.</th><th class="py-2.5 pr-3">Question Breakdown</th><th class="py-2.5 text-right">Marks</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Part A</td>
+                <td class="py-2.5 pr-3 font-semibold">Biology (Unit II + Ch 13)</td>
+                <td class="py-2.5 pr-3">Q1 – Q16</td>
+                <td class="py-2.5 pr-3 text-sec">7 MCQs + 2 A–R (1M), 3 VSA (2M), 2 SA (3M), 1 Case (4M), 1 LA (5M)</td>
+                <td class="py-2.5 text-right font-bold">30</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Part B</td>
+                <td class="py-2.5 pr-3 font-semibold">Chemistry (Unit I)</td>
+                <td class="py-2.5 pr-3">Q17 – Q29</td>
+                <td class="py-2.5 pr-3 text-sec">7 MCQs + 1 A–R (1M), 1 VSA (2M), 2 SA (3M), 1 Case (4M), 1 LA (5M)</td>
+                <td class="py-2.5 text-right font-bold">25</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Part C</td>
+                <td class="py-2.5 pr-3 font-semibold">Physics (Units III &amp; IV)</td>
+                <td class="py-2.5 pr-3">Q30 – Q39</td>
+                <td class="py-2.5 pr-3 text-sec">2 MCQs + 1 A–R (1M), 2 VSA (2M), 3 SA (3M), 1 Case (4M), 1 LA (5M)</td>
+                <td class="py-2.5 text-right font-bold">25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-xl subtle-box p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-teal-700 dark:text-teal-400">50% Weightage</div>
+            <div class="text-xs font-bold">Demonstrate Knowledge and Understanding</div>
+            <p class="text-[11px] text-mut leading-relaxed">Verbs: State, name, list, identify, define, suggest, describe, outline, summarize, etc.</p>
+          </div>
+          <div class="rounded-xl subtle-box p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-amber-700 dark:text-amber-400">30% Weightage</div>
+            <div class="text-xs font-bold">Application of Knowledge / Concepts</div>
+            <p class="text-[11px] text-mut leading-relaxed">Verbs: Calculate, illustrate, show, adapt, explain, distinguish, etc.</p>
+          </div>
+          <div class="rounded-xl subtle-box p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-sec">20% Weightage</div>
+            <div class="text-xs font-bold">Formulate, Analyze, Evaluate and Create</div>
+            <p class="text-[11px] text-mut leading-relaxed">Verbs: Interpret, analyze, compare, contrast, examine, evaluate, discuss, construct, etc.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl subtle-box p-4 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-sec">Internal Assessment Breakdown (20 Marks)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="rounded-lg surface-card px-3 py-2 flex justify-between"><span class="text-sec">Periodic Assessment</span><span class="font-bold">05</span></div>
+            <div class="rounded-lg surface-card px-3 py-2 flex justify-between"><span class="text-sec">Multiple Assessment</span><span class="font-bold">05</span></div>
+            <div class="rounded-lg surface-card px-3 py-2 flex justify-between"><span class="text-sec">Portfolio</span><span class="font-bold">05</span></div>
+            <div class="rounded-lg surface-card px-3 py-2 flex justify-between"><span class="text-sec">Practical Work</span><span class="font-bold">05</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Unit-Wise Topics -->
+      <div id="syl-units" class="surface-card rounded-2xl p-6 space-y-4">
+        <div>
+          <h2 class="text-base font-extrabold">Detailed Unit-Wise Syllabus (2026–27)</h2>
+          <p class="text-xs text-mut mt-0.5">Exact NCERT syllabus topics plus formative-only topics excluded from the year-end board examination</p>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Unit I -->
+          <details open class="group rounded-xl border border-ed p-4 space-y-3">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-sm font-bold">
+              <span>Unit I: Chemical Substances – Nature and Behaviour <span class="text-xs font-semibold text-mut ml-1">(Theme: Materials • 25 Marks)</span></span>
+              <span class="text-mut text-xs group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <div class="pt-3 border-t border-ed space-y-2.5 text-xs text-sec leading-relaxed">
+              <p><strong class="text-stone-900 dark:text-stone-100">Chemical Reactions and Equations:</strong> Chemical reactions, Chemical equation, Balanced chemical equation, types of chemical reactions: combination, decomposition, displacement, double displacement, precipitation, endothermic exothermic reactions, oxidation and reduction.</p>
+              <p><strong class="text-stone-900 dark:text-stone-100">Acids, Bases and Salts:</strong> Definitions in terms of furnishing of H⁺ and OH⁻ ions, identification using indicators, chemical properties, examples and uses, neutralization, concept of pH scale (definition relating to logarithm not required), importance of pH in everyday life; preparation and uses of Sodium Hydroxide, Bleaching Powder, Baking soda, Washing soda and Plaster of Paris.</p>
+              <p><strong class="text-stone-900 dark:text-stone-100">Metals and Non-metals:</strong> Properties of metals and non-metals; Reactivity series; Formation and properties of ionic compounds; Basic metallurgical processes; Corrosion and its prevention.</p>
+              <p><strong class="text-stone-900 dark:text-stone-100">Carbon and its Compounds:</strong> Covalent bonds – formation and properties of covalent compounds, Versatile nature of carbon, Hydrocarbons – saturated and unsaturated, Homologous series. Nomenclature of alkanes, alkenes, alkyne and carbon compounds containing functional groups (halogens, alcohol, ketones, aldehydes). Chemical properties of carbon compounds (combustion, oxidation, addition and substitution reaction). Ethanol and Ethanoic acid (only properties and uses), soaps and detergents.</p>
+              <div class="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3 text-amber-950 dark:text-amber-200">
+                <strong>Formative Assessment Only (Not in year-end exam):</strong> Periodic Classification of Elements — Döbereiner’s Triads, Newlands’ Law of Octaves, Mendeléev’s Periodic Table, Modern Periodic Table, Metallic and Non-metallic Properties.
+              </div>
+            </div>
+          </details>
+
+          <!-- Unit II -->
+          <details class="group rounded-xl border border-ed p-4 space-y-3">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-sm font-bold">
+              <span>Unit II: World of Living <span class="text-xs font-semibold text-mut ml-1">(Theme: The World of the Living • 25 Marks)</span></span>
+              <span class="text-mut text-xs group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <div class="pt-3 border-t border-ed space-y-2.5 text-xs text-sec leading-relaxed">
+              <p><strong class="text-stone-900 dark:text-stone-100">Life processes:</strong> ‘Living Being’. Basic concept of nutrition, respiration, transport and excretion in plants and animals.</p>
+              <p><strong class="text-stone-900 dark:text-stone-100">Control and co-ordination in animals and plants:</strong> Tropic movements in plants; Introduction of plant hormones; Control and co-ordination in animals: Nervous system; Voluntary, involuntary and reflex action; Chemical co-ordination: animal hormones.</p>
+              <p><strong class="text-stone-900 dark:text-stone-100">Reproduction:</strong> Reproduction in animals and plants (asexual and sexual), reproductive health – need and methods of family planning. Safe sex vs HIV/AIDS. Child bearing and women’s health.</p>
+              <p><strong class="text-stone-900 dark:text-stone-100">Heredity:</strong> Heredity; Mendel’s contribution – Laws for inheritance of traits; Sex determination; brief introduction.</p>
+              <div class="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3 text-amber-950 dark:text-amber-200">
+                <strong>Formative Assessment Only (Not in year-end exam):</strong> Evolution — Acquired and Inherited Traits, Speciation, Evolution and Classification, Tracing Evolutionary Relationships, Fossils, Evolution by Stages, Human Evolution.
+              </div>
+            </div>
+          </details>
+
+          <!-- Unit III -->
+          <details class="group rounded-xl border border-ed p-4 space-y-3">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-sm font-bold">
+              <span>Unit III: Natural Phenomena <span class="text-xs font-semibold text-mut ml-1">(12 Marks)</span></span>
+              <span class="text-mut text-xs group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <div class="pt-3 border-t border-ed space-y-2 text-xs text-sec leading-relaxed">
+              <p>Reflection of light by curved surfaces; Images formed by spherical mirrors, centre of curvature, principal axis, principal focus, focal length, mirror formula (derivation not required), magnification.</p>
+              <p>Refraction; Laws of refraction, refractive index. Refraction of light by spherical lens; Image formed by spherical lenses; Lens formula (derivation not required); Magnification. Power of a lens.</p>
+              <p>Functioning of a lens in human eye, defects of vision and their corrections, applications of spherical mirrors and lenses.</p>
+              <p>Refraction of light through a prism, dispersion of light, scattering of light, applications in daily life <em>(excluding colour of the sun at sunrise and sunset)</em>.</p>
+            </div>
+          </details>
+
+          <!-- Unit IV -->
+          <details class="group rounded-xl border border-ed p-4 space-y-3">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-sm font-bold">
+              <span>Unit IV: Effects of Current <span class="text-xs font-semibold text-mut ml-1">(Theme: How Things Work • 13 Marks)</span></span>
+              <span class="text-mut text-xs group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <div class="pt-3 border-t border-ed space-y-2.5 text-xs text-sec leading-relaxed">
+              <p><strong class="text-stone-900 dark:text-stone-100">Electricity:</strong> Electric current, potential difference and electric current. Ohm’s law; Resistance, Resistivity, Factors on which the resistance of a conductor depends. Series combination of resistors, parallel combination of resistors and its applications in daily life. Heating effect of electric current and its applications in daily life. Electric power, Interrelation between P, V, I and R.</p>
+              <p><strong class="text-stone-900 dark:text-stone-100">Magnetic effects of current:</strong> Magnetic field, field lines, field due to a current carrying conductor, field due to current carrying coil or solenoid; Force on current carrying conductor, Fleming’s Left Hand Rule, Direct current. Alternating current: frequency of AC. Advantage of AC over DC. Domestic electric circuits.</p>
+              <div class="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-3 text-amber-950 dark:text-amber-200">
+                <strong>Formative Assessment Only (Not in year-end exam):</strong> Motor, Electromagnetic Induction, Electric Generator.
+              </div>
+            </div>
+          </details>
+
+          <!-- Unit V -->
+          <details class="group rounded-xl border border-ed p-4 space-y-3">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-sm font-bold">
+              <span>Unit V: Natural Resources <span class="text-xs font-semibold text-mut ml-1">(05 Marks)</span></span>
+              <span class="text-mut text-xs group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <div class="pt-3 border-t border-ed space-y-2 text-xs text-sec leading-relaxed">
+              <p><strong class="text-stone-900 dark:text-stone-100">Our environment:</strong> Eco-system, Environmental problems, Ozone depletion, waste production and their solutions. Biodegradable and non-biodegradable substances.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="rounded-xl subtle-box p-4 text-xs text-sec space-y-1.5">
+          <div class="font-bold text-stone-900 dark:text-stone-100">Note for Teachers (CBSE 2026–27)</div>
+          <p>1. Periodic Classification of Elements, Heredity and Evolution (Evolution portion), and Motor / Electromagnetic Induction / Electric Generator are not assessed in the year-end examination.</p>
+          <p>2. Learners may prepare a brief Portfolio write-up on these topics for Internal Assessment / Periodic Assessment.</p>
+          <p>3. Information presented in boxes across NCERT textbooks helps conceptual clarity but is not assessed in the year-end examination.</p>
+        </div>
+      </div>
+
+      <!-- List of 14 Practicals -->
+      <div id="syl-practicals" class="surface-card rounded-2xl p-6 space-y-4">
+        <div>
+          <h2 class="text-base font-extrabold">Prescribed Practicals (14 Experiments)</h2>
+          <p class="text-xs text-mut mt-0.5">To be conducted alongside the concepts taught in theory classes</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-sec">
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">1. pH &amp; Acids/Bases Properties</strong><span class="font-bold text-teal-700 dark:text-teal-400">Unit I</span></div><p>(A) pH of dil. HCl, dil. NaOH, dil. ethanoic acid, lemon juice, water &amp; dil. NaHCO₃ using pH paper/universal indicator. (B) Reactions of HCl &amp; NaOH with litmus, Zn metal, and solid Na₂CO₃.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">2. Types of Chemical Reactions</strong><span class="font-bold text-teal-700 dark:text-teal-400">Unit I</span></div><p>Combination (water + quicklime), Decomposition (heating FeSO₄ crystals), Displacement (Fe nails in CuSO₄), and Double Displacement (Na₂SO₄ + BaCl₂).</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">3. Reactivity Series of Metals</strong><span class="font-bold text-teal-700 dark:text-teal-400">Unit I</span></div><p>Action of Zn, Fe, Cu and Al on aqueous ZnSO₄, FeSO₄, CuSO₄ and Al₂(SO₄)₃ solutions; arrange metals in decreasing order of reactivity.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">4. Ohm’s Law Verification</strong><span class="font-bold text-amber-700 dark:text-amber-400">Unit IV</span></div><p>Study dependence of potential difference (V) across a resistor on current (I), determine resistance, and plot a V–I graph.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">5. Equivalent Resistance</strong><span class="font-bold text-amber-700 dark:text-amber-400">Unit IV</span></div><p>Determine the equivalent resistance of two resistors connected in series and in parallel.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">6. Leaf Peel Mount (Stomata)</strong><span class="font-bold text-emerald-700 dark:text-emerald-400">Unit II</span></div><p>Prepare a temporary mount of a leaf peel to observe stomata under a microscope.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">7. CO₂ in Respiration</strong><span class="font-bold text-emerald-700 dark:text-emerald-400">Unit II</span></div><p>Experimentally show that carbon dioxide is released during respiration.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">8. Properties of Acetic Acid</strong><span class="font-bold text-teal-700 dark:text-teal-400">Unit I</span></div><p>Study odour, solubility in water, effect on litmus, and reaction with sodium hydrogen carbonate (NaHCO₃).</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">9. Soap in Soft &amp; Hard Water</strong><span class="font-bold text-teal-700 dark:text-teal-400">Unit I</span></div><p>Study the comparative cleaning capacity of a soap sample in soft and hard water.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">10. Focal Length (Mirror &amp; Lens)</strong><span class="font-bold text-sky-700 dark:text-sky-400">Unit III</span></div><p>Determine the focal length of a concave mirror and a convex lens by obtaining the image of a distant object.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">11. Rectangular Glass Slab</strong><span class="font-bold text-sky-700 dark:text-sky-400">Unit III</span></div><p>Trace path of light through a glass slab; measure angles of incidence, refraction &amp; emergence and interpret the result.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">12. Binary Fission &amp; Budding</strong><span class="font-bold text-emerald-700 dark:text-emerald-400">Unit II</span></div><p>Study (a) binary fission in <em>Amoeba</em>, and (b) budding in yeast and <em>Hydra</em> using prepared slides.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">13. Glass Prism Refraction</strong><span class="font-bold text-sky-700 dark:text-sky-400">Unit III</span></div><p>Trace the path of rays of light through a glass prism.</p></div>
+          <div class="rounded-xl subtle-box p-3.5 space-y-1"><div class="flex justify-between gap-2"><strong class="text-stone-900 dark:text-stone-100">14. Dicot Seed Embryo</strong><span class="font-bold text-emerald-700 dark:text-emerald-400">Unit II</span></div><p>Identify the different parts of an embryo of a dicot seed (pea, gram, or red kidney bean).</p></div>
+        </div>
+      </div>
+
+      <!-- Prescribed Books & Chapter Inventory -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="syl-books" class="lg:col-span-4 surface-card rounded-2xl p-6 space-y-3">
+          <h2 class="text-base font-extrabold">Prescribed Books</h2>
+          <ul class="space-y-2 text-xs text-sec list-disc pl-4 leading-relaxed">
+            <li>Science – Textbook for Class X, NCERT Publication</li>
+            <li>Assessment of Practical Skills in Science – Class X, CBSE Publication</li>
+            <li>Laboratory Manual – Science Class X, NCERT Publication</li>
+            <li>Exemplar Problems Class X – NCERT Publication</li>
+            <li>Reading Material – Science – Class X (2026–27), CBSE</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-8 surface-card rounded-2xl p-6 space-y-4">
+          <h2 class="text-base font-extrabold">All 13 NCERT Chapters &amp; Question Inventory</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-ed text-mut">
+                  <th class="py-2.5 pr-3">Ch</th><th class="py-2.5 pr-3">Title</th><th class="py-2.5 pr-3">Unit</th><th class="py-2.5 pr-3">MCQs</th><th class="py-2.5 pr-3">Case</th><th class="py-2.5 pr-3">Subjective</th><th class="py-2.5">Practice</th>
+                </tr>
+              </thead>
+              <tbody id="syllabusTableBody" class="divide-y divide-stone-200 dark:divide-stone-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PROGRESS ==================== -->
+    <section id="progressView" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card rounded-2xl p-5"><div class="text-xs font-bold text-mut uppercase">Tests Completed</div><div id="progTestsDone" class="text-2xl font-extrabold mt-1">0 / 28</div></div>
+        <div class="surface-card rounded-2xl p-5"><div class="text-xs font-bold text-mut uppercase">Average Accuracy</div><div id="progAvgAcc" class="text-2xl font-extrabold text-teal-700 dark:text-teal-400 mt-1">0%</div></div>
+        <div class="surface-card rounded-2xl p-5"><div class="text-xs font-bold text-mut uppercase">Subjective Mastered</div><div id="progSubjMastered" class="text-2xl font-extrabold mt-1">0 / 116</div></div>
+        <div class="surface-card rounded-2xl p-5"><div class="text-xs font-bold text-mut uppercase">Weak Areas (&lt;70%)</div><div id="progWeakCount" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h2 class="text-base font-extrabold">Priority Weak Areas</h2>
+          <div id="weakList" class="space-y-3 text-xs sm:text-sm text-sec"></div>
+        </div>
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h2 class="text-base font-extrabold">Unit-Wise Performance</h2>
+          <div id="unitBars" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-base font-extrabold">Chapter Score Matrix</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-ed text-mut"><th class="py-2 pr-3">Chapter</th><th class="py-2 pr-3">MCQ Best</th><th class="py-2 pr-3">Case Best</th><th class="py-2">Action</th></tr>
+            </thead>
+            <tbody id="progTableBody" class="divide-y divide-stone-200 dark:divide-stone-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: QUIZ RUNNER ==================== -->
+    <section id="quizView" class="hidden space-y-5">
+      <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="quizUnitBadge" class="px-2 py-0.5 rounded-md text-xs font-bold subtle-box">Unit I</span>
+            <span id="quizModeBadge" class="px-2 py-0.5 rounded-md text-xs font-semibold subtle-box">Chapter Mock</span>
+          </div>
+          <h2 id="quizTitle" class="text-base sm:text-lg font-extrabold mt-1 truncate">Chapter Title</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label class="inline-flex items-center gap-2 cursor-pointer subtle-box px-3 py-1.5 rounded-xl text-xs font-semibold">
+            <input id="instantModeToggle" type="checkbox" class="rounded text-teal-600 focus:ring-teal-500" />
+            <span>Instant Answer</span>
+          </label>
+          <div class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold tabular-nums">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span id="timerDisplay">10:00</span>
+            <button id="pauseTimerBtn" class="ml-1 underline text-xs font-semibold">Pause</button>
+          </div>
+          <button id="submitQuizBtn" class="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold rounded-xl transition">Submit Test</button>
+        </div>
+      </div>
+
+      <!-- Case Study Passage -->
+      <div id="casePassageCard" class="hidden surface-card rounded-2xl p-5 space-y-3 border-l-4 border-l-teal-600">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-700 text-white">Case Study</span>
+            <h3 id="casePassageTitle" class="text-sm sm:text-base font-bold"></h3>
+          </div>
+          <span id="casePassageSource" class="text-xs font-semibold text-mut"></span>
+        </div>
+        <p id="casePassageText" class="text-sm text-sec leading-relaxed"></p>
+        <div id="casePassageImgWrap" class="hidden svg-diagram-frame flex justify-center">
+          <img id="casePassageImg" src="" alt="Case study diagram" class="max-h-72 max-w-full h-auto rounded-lg object-contain" />
+          <div id="casePassageSvgBox" class="w-full flex justify-center"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ed">
+            <div class="flex items-center gap-2">
+              <span id="questionCounter" class="text-sm font-bold">Question 1 of 5</span>
+              <span id="questionChapterTag" class="px-2 py-0.5 rounded subtle-box text-xs font-medium">Ch 1</span>
+            </div>
+            <span id="pyqYearBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold subtle-box">CBSE PYQ</span>
+          </div>
+
+          <div id="questionText" class="text-base sm:text-lg font-medium leading-relaxed"></div>
+          <div id="questionImageWrap" class="hidden svg-diagram-frame flex justify-center">
+            <img id="questionImage" src="" alt="Question diagram" class="max-h-80 max-w-full h-auto rounded-lg object-contain" />
+          </div>
+          <div id="optionsContainer" class="space-y-3"></div>
+          <div id="instantExplanationBox" class="hidden rounded-xl p-4 border text-sm space-y-1"></div>
+
+          <div class="pt-4 border-t border-ed flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="prevQuestionBtn" class="px-3.5 py-2 text-xs sm:text-sm font-semibold subtle-box rounded-xl transition disabled:opacity-40">Previous</button>
+              <button id="clearResponseBtn" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-sec hover:opacity-80 rounded-xl transition">Clear</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="markReviewBtn" class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 rounded-xl transition">Mark Review</button>
+              <button id="nextQuestionBtn" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-xl transition">Save &amp; Next</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Question Palette</h3>
+            <span id="paletteAnsweredCount" class="text-xs font-semibold text-mut">0 / 5</span>
+          </div>
+          <div id="questionPalette" class="grid grid-cols-5 gap-2"></div>
+          <div class="pt-3 border-t border-ed grid grid-cols-2 gap-2 text-xs text-sec">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Marked</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-teal-700 inline-block"></span> Current</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-stone-300 dark:bg-stone-700 inline-block"></span> Unvisited</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RESULTS ==================== -->
+    <section id="resultView" class="hidden space-y-6">
+      <div class="surface-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span id="resultVerdictBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Completed</span>
+          <h2 id="resultTitle" class="text-2xl font-extrabold">Test Summary</h2>
+          <p id="resultSubtext" class="text-sm text-sec"></p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button id="retakeQuizBtn" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition">Retake Test</button>
+          <button id="backHubBtn" class="px-4 py-2.5 rounded-xl subtle-box text-xs sm:text-sm font-bold transition">Back to Hub</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="surface-card rounded-2xl p-4 text-center"><div class="text-xs text-mut">Score</div><div id="resScore" class="text-2xl font-extrabold mt-1">0/0</div></div>
+        <div class="surface-card rounded-2xl p-4 text-center"><div class="text-xs text-mut">Accuracy</div><div id="resAccuracy" class="text-2xl font-extrabold text-teal-700 dark:text-teal-400 mt-1">0%</div></div>
+        <div class="surface-card rounded-2xl p-4 text-center"><div class="text-xs text-mut">Correct / Wrong</div><div id="resCW" class="text-2xl font-extrabold mt-1">0 / 0</div></div>
+        <div class="surface-card rounded-2xl p-4 text-center"><div class="text-xs text-mut">Time Taken</div><div id="resTime" class="text-2xl font-extrabold mt-1">0:00</div></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-base font-extrabold">Detailed Solution Review</h3>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-filter="all" class="rev-tab px-3 py-1.5 rounded-xl text-xs font-bold">All</button>
+          <button data-filter="incorrect" class="rev-tab px-3 py-1.5 rounded-xl text-xs font-semibold">Incorrect</button>
+          <button data-filter="correct" class="rev-tab px-3 py-1.5 rounded-xl text-xs font-semibold">Correct</button>
+          <button data-filter="unattempted" class="rev-tab px-3 py-1.5 rounded-xl text-xs font-semibold">Unattempted</button>
+        </div>
+      </div>
+      <div id="reviewList" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t border-ed" style="background-color: var(--bg-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-sec">
+      <div class="space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-stone-900 dark:bg-teal-600 text-amber-50 font-extrabold flex items-center justify-center text-[11px]">086</span>
+          <span id="footerBrandName" class="text-sm font-extrabold">BoardPrep 086</span>
+        </div>
+        <p class="text-mut leading-relaxed">
+          CBSE Class 10 Science (Code 086) Board Exam preparation website with 357 NCERT-verified PYQs, Case Studies, and Marking Scheme answers.
+        </p>
+      </div>
+      <div class="space-y-2">
+        <div class="font-bold uppercase tracking-wider text-[11px]">Navigation</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-nav="home" class="text-left hover:underline font-medium">Home</button>
+          <button data-nav="mcq" class="text-left hover:underline font-medium">MCQ Mock Tests</button>
+          <button data-nav="case" class="text-left hover:underline font-medium">Case Studies</button>
+          <button data-nav="subjective" class="text-left hover:underline font-medium">Subjective MS</button>
+          <button data-nav="syllabus" class="text-left hover:underline font-medium">Syllabus (80M)</button>
+          <button data-nav="progress" class="text-left hover:underline font-medium">Progress Tracker</button>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="font-bold uppercase tracking-wider text-[11px]">GitHub Pages &amp; Custom Domain</div>
+        <p class="text-mut leading-relaxed">
+          Deploy the included multi-file folder (<code class="px-1 py-0.5 rounded subtle-box">index.html</code>, <code class="px-1 py-0.5 rounded subtle-box">styles.css</code>, <code class="px-1 py-0.5 rounded subtle-box">data.js</code>, <code class="px-1 py-0.5 rounded subtle-box">app.js</code>, <code class="px-1 py-0.5 rounded subtle-box">CNAME</code>) to GitHub Pages.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXAM PRESET MODAL -->
+  <div id="presetModalOverlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Select Exam Preset</h3>
+        <button id="closePresetModalBtn" class="p-1.5 rounded-lg subtle-box text-xs font-bold">Close</button>
+      </div>
+      <div class="space-y-2.5">
+        <button data-preset="quick20" class="preset-btn w-full text-left rounded-xl subtle-box p-4 hover:border-teal-600 transition">
+          <div class="text-xs font-bold text-teal-700 dark:text-teal-400">25 Minutes • 20 MCQs</div>
+          <div class="text-sm font-bold mt-0.5">Full Syllabus Board Sprint</div>
+        </button>
+        <button data-preset="paper80" class="preset-btn w-full text-left rounded-xl subtle-box p-4 hover:border-teal-600 transition">
+          <div class="text-xs font-bold text-amber-700 dark:text-amber-400">45 Minutes • 32 Questions</div>
+          <div class="text-sm font-bold mt-0.5">Board Objective Simulation (Bio + Chem + Phy)</div>
+        </button>
+        <button data-preset="chem25" class="preset-btn w-full text-left rounded-xl subtle-box p-4 hover:border-teal-600 transition">
+          <div class="text-xs font-bold text-sec">30 Minutes • 25 MCQs</div>
+          <div class="text-sm font-bold mt-0.5">Unit I Chemistry Mastery (Ch 1–4)</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-extrabold">Confirm</h3>
+      <p id="modalBody" class="text-sm text-sec leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modalCancelBtn" class="px-4 py-2 rounded-xl subtle-box text-xs sm:text-sm font-bold">Cancel</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
